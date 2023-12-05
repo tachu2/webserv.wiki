@@ -3,7 +3,7 @@
 
 例
 ```
-develop-parse-parse_config_file
+dev-parse-parse_config_file
 test-parse-create_test
 ```
 
