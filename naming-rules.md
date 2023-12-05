@@ -1,8 +1,7 @@
 # branch naming rules
 * 目的-モジュール-詳細
-
-例
 ```
+例
 dev-parse-parse_config_file
 test-parse-create_test
 ```
