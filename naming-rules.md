@@ -1,5 +1,6 @@
 # branch naming rules
 * 目的-モジュール-詳細
+
 例
 ```
 develop-parse-parse_config_file
