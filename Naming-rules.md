@@ -15,4 +15,5 @@
 > 例
 > class Server
 > class SubServer
+> struct Token
 > ```
