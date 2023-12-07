@@ -92,9 +92,14 @@ class A {
     A& operator=(const &A other);
 }
 ```
-4. メンバ関数の定義にconstを基本つける（必要な場合のみconstを外す）
+4. メンバ関数の定義にconstと参照を基本つける（必要な場合のみ外す）
 ```
-const std::string& getName() const;
+class A {
+private:
+  std::string name;
+public:
+  const std::string& getName() const;
+}
 ```
 5. structはデータを運ぶためのオブジェクトにのみ使用（メンバ関数なし）
 
