@@ -112,7 +112,7 @@ public:
 5. structはデータを運ぶためのオブジェクトにのみ使用（メンバ関数なし）
 
 ## その他
-1. 関数の引数のデフォルトはconstの参照にする、必要な場合のみそれ以外で対応する
+1. 関数の引数はconstの参照にする、必要な場合のみそれ以外で対応する
 ```
 void print(const std::vector<int>& nums);
 void print(const std::string& str);
