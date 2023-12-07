@@ -13,7 +13,7 @@ test-parse-create_test
 ```
 void print()
 {
- std::vector<int> v = {1, 2, 3};
+ std::vector<int> v = {1, 2, 3}; // vに特に意味はない
  for (int i = 0; i < v.size(), i++)
    std::cout << v[i];
 }
