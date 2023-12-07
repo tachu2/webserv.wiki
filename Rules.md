@@ -92,7 +92,11 @@ class A {
     A& operator=(const &A other);
 }
 ```
-4. structはデータを運ぶためのオブジェクトにのみ使用（メンバ関数なし）
+4. メンバ関数の定義にconstを基本つける（必要な場合のみconstを外す）
+```
+const std::string& getName() const;
+```
+5. structはデータを運ぶためのオブジェクトにのみ使用（メンバ関数なし）
 
 ## その他
 1. 関数の引数のデフォルトはconstの参照にする、必要な場合のみそれ以外で対応する
@@ -100,4 +104,12 @@ class A {
 void print(const std::vector<int>& nums);
 void print(const std::string& str);
 ```
-2. 例外は使わない
+2. constを前置する
+```
+const int* foo; // OK
+const char* = "test";
+const *A clone(const std::string& str) const;
+
+int const *foo // NG
+```
+3. 例外は使わない
