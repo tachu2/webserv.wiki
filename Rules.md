@@ -74,3 +74,13 @@ class A {
     ~A();
 }
 ```
+2. クラスのデータメンバは[定数]を除いてprivateにする
+```
+class A {
+private:
+   int id;
+   std::string name;
+public:
+   const int kMaxId = 10;
+}
+```
