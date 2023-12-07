@@ -99,12 +99,13 @@ public:
   A& operator=(const &A other);
 }
 ```
-4. メンバ関数の定義にconstと参照を基本つける（必要な場合のみ外す）
+4. メンバ関数の返り値にconst参照にし、constメンバ関数にする（必要な場合のみ外す）
 ```
 class A {
 private:
   std::string name;
 public:
+  //↓const参照　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　↓constのメンバ関数（メンバ変数の値を変更しない）
   const std::string& getName() const;
 }
 ```
