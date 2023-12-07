@@ -16,4 +16,6 @@
 > class Server
 > class SubServer
 > struct Token
+> typedef hash_map<UrlTableProperties *, std::string> PropertiesMap;
 > ```
+2. 
