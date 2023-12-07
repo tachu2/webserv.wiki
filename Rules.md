@@ -61,3 +61,16 @@ namespace parse_utils {
   int openFile();
 }
 ```
+
+## クラス
+1. クラスはカノニカルフォームで設計する。使わない関数はprivateにする
+```
+class A {
+  private:
+    A(const &A other);
+    A& operator=(const &A other);
+  public:
+    A();
+    ~A();
+}
+```
