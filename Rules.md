@@ -55,4 +55,9 @@ namespace float_numbers_convert;
 ```
 
 ## スコープ
-1. 
+1. 通常の関数はいずれかの名前空間内におきましょう
+```
+namespace parse_utils {
+  int openFile();
+}
+```
