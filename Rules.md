@@ -73,12 +73,12 @@ namespace parse_utils {
 1. クラスはカノニカルフォームで設計する。使わない関数はprivateにする
 ```
 class A {
-  private:
-    A(const &A other);
-    A& operator=(const &A other);
-  public:
-    A();
-    ~A();
+private:
+  A(const &A other);
+  A& operator=(const &A other);
+public:
+  A();
+  ~A();
 }
 ```
 2. クラスのデータメンバは[定数]を除いてprivateにする
@@ -94,9 +94,9 @@ public:
 3. クラスのインスタンスの変数名はotherにする
 ```
 class A {
-  public:
-    A(const &A other);
-    A& operator=(const &A other);
+public:
+  A(const &A other);
+  A& operator=(const &A other);
 }
 ```
 4. メンバ関数の定義にconstと参照を基本つける（必要な場合のみ外す）
