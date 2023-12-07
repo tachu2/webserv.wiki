@@ -124,4 +124,3 @@ const *A clone(const std::string& str) const;
 
 int const *foo // NG
 ```
-3. 例外は使わない
