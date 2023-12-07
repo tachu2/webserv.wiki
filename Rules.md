@@ -27,3 +27,15 @@ const int kDaysInAWeek = 7;
 const int kAndroid8_0_0 = 24;  // Android 8.0.0
 const char* = kErrorMessage = "error\n";
 ```
+4. 通常の関数は、型の名前は小文字で始まり、単語の区切りごとに大文字
+```
+addTableEntry()
+deleteUrl()
+openFileOrDie()
+```
+5. マクロを定義する場合は、すべて大文字でスネークケースにする
+※マクロはできるだけ使わない
+```
+MY_MACRO_THAT_SCARES_SMALL_CHILDREN_AND_ADULTS_ALIKE 
+BUFFER_SIZE
+```
