@@ -48,3 +48,11 @@ openFileOrDie()
 MY_MACRO_THAT_SCARES_SMALL_CHILDREN_AND_ADULTS_ALIKE 
 BUFFER_SIZE
 ```
+6. namespaceは、すべて小文字にし、単語同士をアンダースコアで区切り
+```
+namespace string_utils;
+namespace float_numbers_convert;
+```
+
+## スコープ
+1. 
