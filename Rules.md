@@ -111,7 +111,7 @@ void print(const std::string& str);
 ```
 2. constを前置する
 ```
-const int* foo; // OK
+const int* foo;
 const char* = "test";
 const *A clone(const std::string& str) const;
 
