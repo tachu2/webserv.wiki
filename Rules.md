@@ -9,6 +9,15 @@ test-parse-create_test
 
 # coding rules
 ## 命名規則
+0. 変数のスコープの範囲が短い場合は命名に意味を持たせなくてもOK
+```
+void print()
+{
+ std::vector<int> v = {1, 2, 3};
+ for (int i = 0; i < v.size(), i++)
+   std::cout << v[i];
+}
+```
 1. 型の名前は大文字で始まり、単語の区切りごとに大文字
 ```
 class Server
