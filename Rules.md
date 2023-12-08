@@ -99,7 +99,7 @@ public:
    const int kMaxIdc_ = 10;
 }
 ```
-3. クラスのインスタンスの変数名はotherにする
+3. 同じクラスのインスタンスの変数名はotherにする
 ```
 class A {
 public:
