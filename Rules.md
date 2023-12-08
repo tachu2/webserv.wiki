@@ -126,3 +126,4 @@ const static int kMinNum = 0;
 
 int const *foo // NG
 ```
+3. exceptionは要相談（throwの連鎖は避けたい）
