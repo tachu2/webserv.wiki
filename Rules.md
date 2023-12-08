@@ -117,7 +117,13 @@ public:
   const std::string& getName() const;
 }
 ```
-5. structはデータを運ぶためのオブジェクトにのみ使用（メンバ関数なし）
+5. メンバ変数のアクセスにはthisを明示的に記載する
+```
+const std::string& getName const {
+  return this->name_;
+}
+```
+6. structはデータを運ぶためのオブジェクトにのみ使用（メンバ関数なし）
 
 ## その他
 1. 関数の引数はconstの参照にする、必要な場合のみそれ以外で対応する
