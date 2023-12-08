@@ -96,7 +96,7 @@ private:
    int id_;
    std::string name_;
 public:
-   const int kMaxId = 10;
+   const int kMaxIdc_ = 10;
 }
 ```
 3. クラスのインスタンスの変数名はotherにする
