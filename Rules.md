@@ -89,14 +89,14 @@ public:
   ~A();
 }
 ```
-2. クラスのデータメンバは[定数]を除いてprivateにする
+2. クラスのデータメンバは[定数]を除いてprivateにし、名前は_で終わるようにする
 ```
 class A {
 private:
-   int id;
-   std::string name;
+   int id_;
+   std::string name_;
 public:
-   const int kMaxId = 10;
+   const static int kMaxId = 10;
 }
 ```
 3. クラスのインスタンスの変数名はotherにする
