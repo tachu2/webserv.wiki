@@ -141,3 +141,16 @@ const static int kMinNum = 0;
 int const *foo // NG
 ```
 3. exceptionは要相談（throwの連鎖は避けたい）
+4. {}は一行で書く
+```
+class A
+{
+...
+}
+
+const std::string& getName const
+{
+  return this->name_;
+}
+
+```
