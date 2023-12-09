@@ -6,8 +6,10 @@ issue6-rule_making-branch_name
 
 # commit massage rules
 * Git絵文字
-- 🐛 ```:bug:``` Fix a bug.
-- 🚧 ```:construction:``` Work in progress.
+```
+🐛 :bug: Fix a bug.
+🚧 :construction: Work in progress.
+```
 ```
 git commit -m ":bug:"
 git commmit -m ":construction:"
