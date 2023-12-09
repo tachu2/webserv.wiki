@@ -13,7 +13,7 @@ issue6-rule_making-branch_name
 
 ```
 git commit -m ":bug:"
-git commmit -m ":construction:"
+git commit -m ":construction:"
 ```
 
 ***
@@ -75,7 +75,8 @@ namespace float_numbers_convert;
 ## スコープ
 1. 通常の関数はいずれかの名前空間内におきましょう
 ```
-namespace parse_utils {
+namespace parse_utils
+{
   int openFile();
 }
 ```
@@ -83,46 +84,51 @@ namespace parse_utils {
 ## クラス
 1. クラスはカノニカルフォームで設計する。使わないコンストラクタや=オペレータはprivateにする
 ```
-class A {
-private:
-  A(const &A other);
-  A& operator=(const &A other);
-public:
-  A();
-  ~A();
+class A
+{
+  private:
+    A(const &A other);
+    A& operator=(const &A other);
+  public:
+    A();
+    ~A();
 }
 ```
 2. クラスのデータメンバは[定数]を除いてprivateにし、名前は_で終わるようにする
 ```
-class A {
-private:
-   int id_;
-   std::string name_;
-public:
-   const int kMaxIdc_ = 10;
+class A
+{
+  private:
+     int id_;
+     std::string name_;
+  public:
+     const int kMaxIdc_ = 10;
 }
 ```
 3. 同じクラスのインスタンスの変数名はotherにする
 ```
-class A {
-public:
-  A(const &A other);
-  A& operator=(const &A other);
+class A 
+{
+  public:
+    A(const &A other);
+    A& operator=(const &A other);
 }
 ```
 4. メンバ関数の返り値にconst参照にし、constメンバ関数にする（必要な場合のみ外す）
 ```
-class A {
-private:
-  std::string name;
-public:
-  //↓const参照　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　↓constのメンバ関数（メンバ変数の値を変更しない）
-  const std::string& getName() const;
+class A 
+{
+  private:
+    std::string name;
+  public:
+    //↓const参照　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　↓constのメンバ関数（メンバ変数の値を変更しない）
+    const std::string& getName() const;
 }
 ```
 5. メンバ変数のアクセスにはthisを明示的に記載する
 ```
-const std::string& getName const {
+const std::string& getName const 
+{
   return this->name_;
 }
 ```
