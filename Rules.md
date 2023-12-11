@@ -10,7 +10,7 @@ issue6-rule_making-branch_name
 🐛 :bug: Fix a bug.
 🚧 :construction: Work in progress.
 ✅ :white_check_mark: pass tests
-🗑️ :wastebasket: delete dead code
+🗑️ :wastebasket: delete dead code/file
 ♻️ :recycle: refactoring
 ```
 
