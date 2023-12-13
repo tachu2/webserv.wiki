@@ -7,12 +7,12 @@ issue6-rule_making-branch_name
 # commit massage rules
 * Git絵文字
 ```
-📝 :memo: add/update documentation
 🐛 :bug: Fix a bug.
 🚧 :construction: Work in progress.
 ✅ :white_check_mark: pass tests
 🗑️ :wastebasket: delete dead code/file
 ♻️ :recycle: refactoring
+📝 :memo: add/update documentation
 ```
 
 ```
