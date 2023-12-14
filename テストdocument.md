@@ -26,7 +26,7 @@
     
     ドメイン層とアプリケーション層に分かれている
     
-    ![IMG_2492.jpeg](https://prod-files-secure.s3.us-west-2.amazonaws.com/b91c191f-4240-4b8e-86fc-e2a70c14311b/ec17922c-c554-43af-8c16-953801cdcb14/IMG_2492.jpeg)
+    <img width="804" alt="image" src="https://github.com/YungTatyu/webserv/assets/76233513/e7db041e-3446-4a3a-a665-80eac1fa5ee9">
     
     ヘキサゴナルアーキテクチャの3つの指針
     
