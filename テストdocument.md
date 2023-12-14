@@ -26,7 +26,7 @@
     
     ドメイン層とアプリケーション層に分かれている
     
-    <img width="804" alt="image" src="https://github.com/YungTatyu/webserv/assets/76233513/e7db041e-3446-4a3a-a665-80eac1fa5ee9">
+    <img width="674" alt="image" src="https://github.com/YungTatyu/webserv/assets/76233513/97430736-d3ed-4512-9f77-d3aac4570ec0">
     
     ヘキサゴナルアーキテクチャの3つの指針
     
@@ -48,7 +48,7 @@
         外部アプリケーション層が直接ドメイン層にアクセスできないようにするため、アプリケーション層の共通インターフェースが外部アプリケーションとのコミュニケーションを担うようにしている。
         
     
-    ![IMG_2493.jpeg](https://prod-files-secure.s3.us-west-2.amazonaws.com/b91c191f-4240-4b8e-86fc-e2a70c14311b/f2184d6d-ce22-44b0-b3ba-3938a38427ca/IMG_2493.jpeg)
+    <img width="681" alt="image" src="https://github.com/YungTatyu/webserv/assets/76233513/974aa2e2-b7d0-41a0-9bef-8ae9af195760">
     
     テストケース１はシステム間コミュニケーション（統合テスト）
     
@@ -62,7 +62,7 @@
 
 **統合テスト**では、それぞれのモジュール間や外部システムを統合したときのふるまいを検証する
 
-![IMG_2487.jpeg](https://prod-files-secure.s3.us-west-2.amazonaws.com/b91c191f-4240-4b8e-86fc-e2a70c14311b/d8a7fab6-598b-4a3c-87f5-9770b462783d/IMG_2487.jpeg)
+<img width="706" alt="image" src="https://github.com/YungTatyu/webserv/assets/76233513/38a2f42d-88f8-49de-840e-53baabdb39ec">
 
 ＊コントローラであってもすべてのプロセス外依存をモックに置き換えた場合、共有依存はなくなり、単体テストで扱える。
 
@@ -107,10 +107,7 @@
             共有される状態には、データベースやファイルシステム（ソケット）がある。
             
     
-    |  | 隔離対象 | 単体の意味 | モック（ダミー）の置き換え対象 |
-    | --- | --- | --- | --- |
-    | ロンドン学派 | 単体 | 1つのクラス | 不変依存を除くすべての依存 |
-    | 古典学派 | テストケース | 1つのクラス、もしくは、同じ目的を達成するためのクラスの1グループ | 共有依存 |
+    <img width="671" alt="image" src="https://github.com/YungTatyu/webserv/assets/76233513/6c12f106-6d4d-4905-bfa4-18d10a7a2052">
     
     依存一覧図
     
