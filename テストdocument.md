@@ -109,16 +109,7 @@
     
     <img width="671" alt="image" src="https://github.com/YungTatyu/webserv/assets/76233513/6c12f106-6d4d-4905-bfa4-18d10a7a2052">
     
-    依存一覧図
-    
-    ```mermaid
-    graph TD
-      A[依存] --> |テストケース間で共有| B[1.共有依存]
-    	A[依存] --> |テストケース間で共有されない依存| C[2.プライベート依存]
-    	A[依存] --> |プロセスの外で稼働する依存|D[3.プロセス外依存]
-    	C --> E[可変依存（関係するクラスなど）]
-    	C --> F[不変依存（値オブジェクトや定数）]
-    ```
+    <img width="686" alt="image" src="https://github.com/YungTatyu/webserv/assets/76233513/d729c419-ec61-47a4-9798-6e889171ada9">
     
 
 ## 両者の開発の違い
@@ -197,15 +188,7 @@
     
     - 単体テストの場合
         
-        ```mermaid
-        flowchart TD
-        	A[優先] --- B[トレードオフ]
-          C[2.リファクタリングへの耐性] --- D[1.バグにする保護]
-        	C[2.リファクタリングへの耐性] --- E[3.迅速なフィードバック]
-        
-        　F[4.保守のしやすさ]
-        
-        ```
+        <img width="655" alt="image" src="https://github.com/YungTatyu/webserv/assets/76233513/d8e1801a-1f5c-4d8a-aa48-6e772378be45">
         
     - 統合テストの場合
         
@@ -292,10 +275,7 @@
     
     ロンドン学派ー＞２＜３
     
-    |  | 出力値ベーステスト | 状態ベーステスト | コミュベーステスト |
-    | --- | --- | --- | --- |
-    | リファクタリングへの耐性を維持するのに必要なコスト | 低い | 普通 | 普通 |
-    | 保守のしやすさを維持するのに必要なコスト | 低い | 普通 | 高い |
+    <img width="662" alt="image" src="https://github.com/YungTatyu/webserv/assets/76233513/02f2e508-40fe-4e3e-a09f-56fd4974c28d">
     
     ### 出力値ベーステストへの移行
     
@@ -304,7 +284,7 @@
     - 関数型アーキテクチャ
         
         
-        ![IMG_2484.jpeg](https://prod-files-secure.s3.us-west-2.amazonaws.com/b91c191f-4240-4b8e-86fc-e2a70c14311b/4bda2ec7-d4a8-436f-95ab-fef5b7bc769e/IMG_2484.jpeg)
+        <img width="377" alt="image" src="https://github.com/YungTatyu/webserv/assets/76233513/81ed8ae4-ca7c-411a-9f40-7465a056cd59">
         
         関数的核：決定を下す（分岐）
         
@@ -316,11 +296,7 @@
         
         すべてのメソッドはコマンドかクエリのどちらかになるべきであるというもの。テストダブルに置き換える場合、コマンドはモックに、クエリはスタブになる。
         
-        ```mermaid
-        graph TD
-          A[メソッド] --> B[コマンド\n副作用を起こす\n戻り値なし]
-        	A[メソッド] --> C[クエリ\n副作用無し\n戻り値を返す]
-        ```
+        <img width="659" alt="image" src="https://github.com/YungTatyu/webserv/assets/76233513/40c41961-6fba-4436-aa42-7473771f779f">
         
         ＊副作用とは、オブジェクトの状態を変更することや、ファイルシステムのファイルを変更することなど。副作用を起こさないためにはメソッドが終わったら不要となる引数だけで処理を行わないといけない。
         
@@ -350,7 +326,7 @@
     
     **すべてのプロセス外依存とのコミュニケーションに対して、そのコミュニケーションが観察可能な振る舞いの一部なのか、それとも実装の詳細なのか、ということを考えることが大事**
     
-    ![IMG_2489.jpeg](https://prod-files-secure.s3.us-west-2.amazonaws.com/b91c191f-4240-4b8e-86fc-e2a70c14311b/ebbdd61c-6f1b-45e8-b263-87cfdd822905/IMG_2489.jpeg)
+    <img width="675" alt="image" src="https://github.com/YungTatyu/webserv/assets/76233513/5458cba4-1ea7-4936-b543-9aab615b601f">
     
     管理下にない依存＝観察可能な振る舞い
     
@@ -370,9 +346,9 @@
 
 # webservにおける設計
 
-![IMG_2493.jpeg](https://prod-files-secure.s3.us-west-2.amazonaws.com/b91c191f-4240-4b8e-86fc-e2a70c14311b/f2184d6d-ce22-44b0-b3ba-3938a38427ca/IMG_2493.jpeg)
+<img width="433" alt="image" src="https://github.com/YungTatyu/webserv/assets/76233513/ab51dd79-2018-4207-8abf-b5c7132fec7e">
 
-![IMG_2484.jpeg](https://prod-files-secure.s3.us-west-2.amazonaws.com/b91c191f-4240-4b8e-86fc-e2a70c14311b/4bda2ec7-d4a8-436f-95ab-fef5b7bc769e/IMG_2484.jpeg)
+<img width="378" alt="image" src="https://github.com/YungTatyu/webserv/assets/76233513/46bef5ef-08ab-4897-a844-f9542128ae74">
 
 クライアントからのHTTPリクエスト、公開API、およびクライアントへのHTTPレスポンス返信はすべてアプリケーション層／可変核クラスがになうよう設計する
 
