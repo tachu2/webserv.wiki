@@ -12,7 +12,7 @@ issue6-rule_making-branch_name
 ✅ :white_check_mark: pass tests
 🗑️ :wastebasket: delete dead code/file
 ♻️ :recycle: refactoring
-📝 :memo: add/update documentation
+📄 :page_facing_up: add/update documentation
 ```
 
 ```
