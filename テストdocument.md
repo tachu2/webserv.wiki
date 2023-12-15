@@ -1,5 +1,9 @@
 # 単体テストと統合テスト
 
+
+https://www.amazon.co.jp/%E5%8D%98%E4%BD%93%E3%83%86%E3%82%B9%E3%83%88%E3%81%AE%E8%80%83%E3%81%88%E6%96%B9-%E4%BD%BF%E3%81%84%E6%96%B9-Vladimir-Khorikov-ebook/dp/B0BLTG8Z9K
+こちらの本を要約した形になります。
+
 目次
 
 1. なぜテストするか
