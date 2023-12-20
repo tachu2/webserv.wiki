@@ -1,0 +1,175 @@
+# .conf file仕様書
+
+## 言葉の定義
+- context
+  - 基本的にcontextは`{}`で囲まれる
+  - main-contextのみ`{}`で囲まれない
+  - contextのレベル: 高い順
+    - main
+    - http: **main-context** に一つだけ存在する
+    - server: **http-context** に複数存在可
+    - location: **server-context** に複数存在可
+    - limit_except: **location-context** に複数存在可
+- directive
+  - contextの中に表記される
+  - セミコロン`;`で終わる
+  - 同じdirectiveは複数存在可
+ 
+## context
+- contextは`{}`で囲まれる
+```
+# main-context
+http {
+  # http-context
+  server {
+    # server-context
+    location / { 
+      # location-context
+      limit_except GET {
+        # limit_except-context
+       }
+     }
+  server {
+    # server-context
+    location / { 
+      # location-context
+      limit_except PUT {
+        # limit_except-context
+       }
+     }
+  }
+  server {
+  }
+}
+```
+
+## directive
+- error_log
+  - syntax: file [level]
+  - default: error_log logs/error.log error;
+  - context: **main**, **http**, **server**, **location**
+  - 重複可否: yes
+    - 重複する場合、より低いレベルのcontextがerror_logの対象となる
+    - 同じcontextレベルで複数ある場合、それら全てにエラーが書き込まれる
+  - 出力レベル: 指定されたレベル以上を出力（以下レベル低い順）
+    - warn
+    - error
+    - emerg 
+  - エラー処理
+    - pathのディレクトリが存在しない場合、エラーを出力して終了: error01<br> ファイルが存在しない場合は作成
+    - fileのpermissionがない場合（write権限さえあればいい？）は、エラーを出力して終了: error02
+    - invalid log level: error03
+
+```
+example00
+
+error_log	/Users/tatyu/Documents/nginx/logs/error.log emerg;
+http {
+  server {
+   location / {
+      error_log	/Users/tatyu/Documents/nginx/logs/index_error.log;
+    }
+  location /styles/ {
+      error_log	/Users/tatyu/Documents/nginx/logs/styles_error.log;
+  }
+  server {
+    error_log	/Users/tatyu/Documents/nginx/logs/index_error.log;
+  }
+}
+```
+
+```
+error01
+nginx: [emerg] open() "/path/to/dir/error.log" failed (configfileの行数: No such file or directory)
+``` 
+
+```
+error02
+nginx: [emerg] open() "/path/to/dir/error.log" failed (13: Permission denied)
+```
+
+```
+error03
+nginx: [emerg] invalid log level "level name" in /opt/homebrew/etc/nginx/nginx.conf:2
+```
+
+- worker_connections
+  - syntax:  positive-number
+  - default: 512
+  - context: **main**
+  - 重複可否: no
+  - エラー処理
+    - 0 エラーを出力して終了: error01
+    - negative number エラーを出力して終了: error02
+    - invalid number エラーを出力して終了: error03
+
+```
+example00
+
+worker_connections 1000:
+http {
+}
+```
+
+```
+error01
+nginx: [emerg] 0 worker_connections are not enough for 3 listening sockets
+```
+
+```
+error02
+nginx: [emerg] invalid number "-1" in /opt/homebrew/etc/nginx/nginx.conf:29
+```
+
+```
+error03
+nginx: [emerg] invalid number "+1000" in /opt/homebrew/etc/nginx/nginx.conf:29
+```
+
+- listen
+  - syntax: address | port, address:port
+  - default: 127.0.0.1:80, 127.0.0.1:8000
+  - context: **server**
+  - 重複可否: yes ただし同じcontext内には一つのみ
+ 
+```
+example00
+
+http {
+  server {
+     listen 8080;
+     listen 80;
+     listen [::]:10;
+   }
+}
+```
+
+- server_name
+  - syntax: name
+  - default: ""
+  - context: **server**
+  - 重複可否: yes
+    - 重複する場合の挙動は不明
+```
+http {
+  server {
+    server_name www.tachu.com tachu.com;
+  }
+}
+```
+
+- send_timeout
+  - syntax: positive-number[s]
+  - default: 60s
+  - context: **http**, **server**, **location**
+  - 重複可否: no
+
+```
+exapmle00
+
+http {
+  send_timeout 1000s;
+}
+```
+
+- 
