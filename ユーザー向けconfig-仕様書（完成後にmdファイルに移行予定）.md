@@ -159,7 +159,7 @@ http {
 ```
 
 - send_timeout
-  - syntax: positive-number[s]
+  - syntax: positive-number[mms / ms / s / m / h / d]
   - default: 60s
   - context: **http**, **server**, **location**
   - 重複可否: no
@@ -171,5 +171,29 @@ http {
   send_timeout 1000s;
 }
 ```
+- keepalive_time
+  - syntax: positive-number[mms / ms / s / m / h / d]
+  - default: 1h
+  - context: **http**, **server**, **location**
+  - 重複可否: yes 同context内での重複はno
 
-- 
+```
+http {
+  keepalive_time 2h;
+}
+```
+
+
+- keepalive_timeout
+  - syntax: positive-number[mms / ms / s / m / h / d]
+  - default: 60s
+  - context: **http**, **server**, **location**
+  - 重複可否: yes 同context内での重複はno
+
+```
+http {
+  keepalive_timeout 2m;
+}
+```
+
+
