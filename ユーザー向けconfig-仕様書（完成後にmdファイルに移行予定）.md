@@ -7,6 +7,7 @@
   - contextのレベル: 高い順
     - main
     - http: **main-context** に一つだけ存在する
+    - events: **main-context** に一つだけ存在する
     - server: **http-context** に複数存在可
     - location: **server-context** に複数存在可
     - limit_except: **location-context** に複数存在可
@@ -40,6 +41,10 @@ http {
   }
   server {
   }
+}
+
+events {
+  # events-context
 }
 ```
 
