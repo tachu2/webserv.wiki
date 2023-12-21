@@ -50,7 +50,7 @@ events {
 
 ## directive
 - error_log
-  - syntax: file [level]
+  - syntax: file
   - default: error_log logs/error.log error;
   - context: **main**, **http**, **server**, **location**
   - 重複可否: yes
@@ -164,7 +164,7 @@ http {
 ```
 
 - send_timeout
-  - syntax: positive-number[mms / ms / s / m / h / d]
+  - syntax: positive-number[ ms / s / m / h ]
   - default: 60s
   - context: **http**, **server**, **location**
   - 重複可否: no
@@ -177,7 +177,7 @@ http {
 }
 ```
 - keepalive_time
-  - syntax: positive-number[mms / ms / s / m / h / d]
+  - syntax: positive-number[ ms / s / m / h ]
   - default: 1h
   - context: **http**, **server**, **location**
   - 重複可否: yes 同context内での重複はno
@@ -190,7 +190,7 @@ http {
 
 
 - keepalive_timeout
-  - syntax: positive-number[mms / ms / s / m / h / d]
+  - syntax: positive-number[ ms / s / m / h ]
   - default: 60s
   - context: **http**, **server**, **location**
   - 重複可否: yes 同context内での重複はno
