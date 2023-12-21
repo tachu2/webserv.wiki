@@ -206,7 +206,7 @@ http {
   - default: -
   - context: **http**, **server**, **location**
   - 重複可否: yes
-    - 重複した場合、先に設定してものが適応される
+    - 同じcontextレベルで重複した場合、先に設定してものが適応される
     - contextレベルが低い設定が優先される
 
 ```
@@ -220,4 +220,20 @@ http {
 }
 ```
 
+- root
+  - syntax: path
+  - default: html
+  - context: **http**, **server**, **location**
+  - 重複可否: yes 同context内での重複はno
+    - contextレベルが低い設定が優先される
 
+```
+http {
+  root /Users/name/server;
+  
+  location / {
+    root /Users/name/server/profile;
+  }
+
+}
+```
