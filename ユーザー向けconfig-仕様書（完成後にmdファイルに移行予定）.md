@@ -101,7 +101,7 @@ nginx: [emerg] invalid log level "level name" in /opt/homebrew/etc/nginx/nginx.c
 - worker_connections
   - syntax:  positive-number
   - default: 512
-  - context: **main**
+  - context: **events**
   - 重複可否: no
   - エラー処理
     - 0 エラーを出力して終了: error01
@@ -111,8 +111,8 @@ nginx: [emerg] invalid log level "level name" in /opt/homebrew/etc/nginx/nginx.c
 ```
 example00
 
-worker_connections 1000:
-http {
+events {
+  worker_connections 1000;
 }
 ```
 
@@ -198,6 +198,25 @@ http {
 ```
 http {
   keepalive_timeout 2m;
+}
+```
+
+- error_page
+  - syntax: code uri
+  - default: -
+  - context: **http**, **server**, **location**
+  - 重複可否: yes
+    - 重複した場合、先に設定してものが適応される
+    - contextレベルが低い設定が優先される
+
+```
+http {
+  root /Users/me/server;
+  error_page 403 404 /error/error.html;
+  server / {}
+  server /user {
+    error_page 403 404 /error/error2.html;  
+  }
 }
 ```
 
