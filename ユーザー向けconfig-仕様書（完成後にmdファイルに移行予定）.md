@@ -1,4 +1,4 @@
-# .conf file仕様書
+# .config仕様書
 
 ## 言葉の定義
 - context
