@@ -237,3 +237,16 @@ http {
 
 }
 ```
+
+- client_max_body_size
+  - syntax: size[k / K / m / M]
+  - default: 1m
+  - context: **http**, **server**, **location**
+  - 重複可否: yes 同context内での重複はno
+    - contextレベルが低い設定が優先される
+
+```
+http {
+  client_max_body_size 2m;
+}
+```
