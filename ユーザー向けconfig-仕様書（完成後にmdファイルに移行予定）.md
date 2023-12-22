@@ -250,3 +250,51 @@ http {
   client_max_body_size 2m;
 }
 ```
+
+- allow
+  - syntax: address | all
+  - default: -
+  - context: **http**, **server**, **location**, **limit_except**
+  - 重複可否: yes
+
+- deny
+  - syntax: address | all
+  - default: -
+  - context: **http**, **server**, **location**, **limit_except**
+  - 重複可否: yes
+
+```
+http {
+  allow 192.168.1.1/24;
+  deny all;
+}
+```
+
+- autoindex
+  - syntax: on | off
+  - default: off
+  - context: **http**, **server**, **location**
+  - 重複可否: yes 同context内での重複はno
+
+```
+http {
+  server {
+    autoindex on;
+  }
+}
+```
+
+- index
+  - syntax: file
+  - default: index.html
+  - context: **http**, **server**, **location**
+  - 重複可否: yes
+    - 重複している場合、先に指定されたものが優先される
+
+```
+http {
+  server {
+    index index.html;
+  }
+}
+```
