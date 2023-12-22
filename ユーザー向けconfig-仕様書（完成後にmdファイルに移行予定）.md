@@ -315,3 +315,20 @@ http {
   }
 }
 ```
+
+- return
+  - syntax: code | code URL | URL
+  - default: -
+  - context: **server**, **location**
+  - 重複可否: yes
+    - 重複している場合、先に指定されたものが優先される
+
+```
+http {
+  server {
+    location /redirect/ {
+      return 301 https://google.com;
+    }
+  }
+}
+```
