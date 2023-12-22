@@ -128,7 +128,24 @@ nginx: [emerg] invalid number "-1" in /opt/homebrew/etc/nginx/nginx.conf:29
 
 ```
 error03
-nginx: [emerg] invalid number "+1000" in /opt/homebrew/etc/nginx/nginx.conf:29
+nginx: [emerg] invalid number "+1000" in /opt/homebrew/etc/nginx/nginx.conf:29```
+```
+
+- use
+  - syntax: method
+  - default: -
+  - context: **events**
+  - 重複可否: no
+
+```
+events {
+  use epoll;
+}
+```
+```
+events {
+  use kqueue;
+}
 ```
 
 - listen
