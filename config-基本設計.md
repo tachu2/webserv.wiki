@@ -1,4 +1,5 @@
-### server context\
+## Context
+### server context
 1つの仮想サーバーの設定を行う。\
 IP ベース (IP アドレスに基づく) 仮想サーバーと名前ベース (「ホスト」リクエスト ヘッダー フィールドに基づく) 仮想サーバーの間には明確な区別はありません。代わりに、listenディレクティブはサーバーへの接続を受け入れる必要があるすべてのアドレスとポートを記述し、server_nameディレクティブはすべてのサーバー名をリストします。\
 どのサーバーがリクエストを処理するかは以下を参照。\
@@ -13,6 +14,36 @@ https://nginx.org/en/docs/http/request_processing.html\
 
 
 ## directive
+### alias
+* 概要\
+locationで指定されたpathを置換する.\
+ex)\
+`location /i/ {
+  alias /data/w3/images/;
+}`\
+requestが/i/top.gitだった場合、/data/w3/images/にあるtop.gifファイルが送信される。\
+
+`Syntax: alias path;
+Default: none
+Context: location`
+
+*client_body_buffer_size*
+
+Syntax: client_body_buffer_size size;
+Default: client_body_buffer_size 8k | 16k;
+Context: http
+
+**client_max_body_size**
+クライアントが送るrequest bodyの最大サイズを設定する。
+これを超えたら、413 errorを返す。
+ブラウザーではこのエラーは正しく表示されません。
+0に設定するとこれによるチェックは無効になります。
+もちろんマイナス値はエラーではじきます。
+
+`Syntax: client_max_body_size size;
+Default: client_max_body_size 1m;
+Context: http`
+
 ### error_log
 ・概要\
 エラー出力先の指定と、エラーレベルの指定。\
@@ -32,6 +63,89 @@ ex)
 `Syntax:	error_log file [level];
 Default:	error_log logs/error.log error;
 Context:	main, http, server, location`
+
+### error_page
+
+サーバー内で発生したHTTPエラーステータスコードに対して表示されるエラーページやリダイレクト先を指定する。そのため、主にserverブロック内に配置されることが多い。\
+通常サーバー内でのエラー（500系のエラーに）対するエラーページを指定するのに使用される。\
+ex)\
+`error_page 500 502 503 504 /50x.html`
+これにより、クライアントのリクエストメソッドがGETメソッドに変更されて、指定されたURLに内部リダイレクトさせる。\
+現在のコンテキストにerror_pageディレクティブがあれば、その設定が優先される。現在のコンテキストにerror_pageディレクティブが定義されていない場合に限り、上位コンテキストで定義されものを引き継ぐ。\
+
+`Syntax: errror_page code ...[=[response]]
+Default: none
+Context: http, server, location`\
+
+### internal
+よくわからない。実装する？
+
+### keepalive_timeout
+* 概要\
+クライアントとのTCPコネクションをどれだけの期間保持するか（タイムアウトまでの期間）設定する。\
+これにより、同じクライアントからの後続のリクエストに対して既存のコネクションを使用するため、オーバーヘッドが減ります。\
+これを設定すると、0を設定するときにkeepaliveが無効となる場合が発生するのでそれでもいいか確認したいです。\
+
+`Syntax: keepalive_timeout timeout [header_timeout];
+Default: keepalive_timeout 60s;
+Context: http`\
+
+### listen
+サーバーがリクエストを受け取るための、IPのアドレスやポートをセットする。どっちかだけを設定することもでき、その場合はデフォルト値が適応される。アドレスはホスト名を指定することもできます。\
+アドレスはIPv4/IPv6どちらも可
+重複可能だが、同じポート番号を指定した場合はemergエラー
+`
+Syntax: listen address[:port] [default_server]
+        listen port [default_server]
+Default: listen *:80
+Context: server`\
+
+### return
+* 概要\
+特定の条件に基づいて直ちにリクエストを終了し、クライアントに指定されたステータスコードとメッセージを返します。\
+リクエストを処理する場所であるlocationに直接書かれることが多いので、locationコンテキスト内だけでよいと思う。\
+
+`Syntax:	return code [text]; 404などURLの必要ないコード
+　　　　　　　　　return code URL; 300台などリダイレクト先の必要なもの
+　　　　　　　　　return URL; リダイレクト先
+Default:	—
+Context:	location`\
+
+### root
+* 概要\
+リクエストのルートディレクトリを設定します。
+locationコンテキストでファイルへのパスを指定するときは、rootディレクティブの値にURIを追加するだけで構築されます。また、URIを変更する必要がある場合は、aliasディレクティブを使用する必要があります。\
+
+`Syntax: path
+Default: html
+Context: http, server, location`\
+
+### send_timeout
+クライアントへの応答送信のタイムアウトを設定します。
+タイムアウトは、連続する2つの書き込み操作の間にのみ設定されます。この時間内にクライアントが何も受信しない場合、接続は閉じます。
+
+`Syntax: send_timeout time;
+Default: send_timeout 60s;
+Context: http`\
+
+### server_name
+* 概要\
+特定のサーバーブロック（server ブロック）に対するホスト名の指定に使用されます。これにより、同じNginxサーバー上で異なるドメイン名やホスト名に対する異なる設定を行うことができます。\
+ホストネームとは、ネットワーク上のデバイスやサービスを一意に識別するための人が理解できる名前です。通常、ホスト名はドメイン名（例: www.example.com）や単一のワード（例: my-computer）などが使用されます。ホスト名は、IPアドレスと関連付けられ、DNS（Domain Name System）を使用して解決されます。\
+例えば、ウェブサイトへのアクセス時には、ブラウザがホスト名をDNSサーバーに問い合わせて対応するIPアドレスを取得し、そのIPアドレスを用いて通信が行われます。\
+/etc/hosts ファイルでDNS解決する。\
+
+異なるブロックで同じserver_nameを指定することはできる。その場合、listenディレクティブで指定されたポートを見て適切なserverブロックが選択される。
+portも同じ場合、locationディレクティブを見て、そのURIで適切なserverブロックが選択される。\
+
+1つのサーバーブロックに対して複数回設定した場合の挙動は不明。しかし、一度に複数のホスト名を設定することはできる。その場合、1つ目がプライマリーサーバーネームになる。\
+
+`Syntax: server name ...;
+Default: server_name "";
+Context: server`\
+
+### try_files
+これ実装するか？たぶん環境変数必要になるからやらない？
 
 ### worker_rlimit_nofile
 * 概要
@@ -60,71 +174,5 @@ Context: main`
 Default: none
 Context: main`
 
-### alias
-* 概要\
-locationで指定されたpathを置換する.\
-ex)\
-`location /i/ {
-  alias /data/w3/images/;
-}`\
-requestが/i/top.gitだった場合、/data/w3/images/にあるtop.gifファイルが送信される。\
-
-`Syntax: alias path;
-Default: none
-Context: location`
-
-### server_name
-* 概要\
-特定のサーバーブロック（server ブロック）に対するホスト名の指定に使用されます。これにより、同じNginxサーバー上で異なるドメイン名やホスト名に対する異なる設定を行うことができます。\
-ホストネームとは、ネットワーク上のデバイスやサービスを一意に識別するための人が理解できる名前です。通常、ホスト名はドメイン名（例: www.example.com）や単一のワード（例: my-computer）などが使用されます。ホスト名は、IPアドレスと関連付けられ、DNS（Domain Name System）を使用して解決されます。\
-例えば、ウェブサイトへのアクセス時には、ブラウザがホスト名をDNSサーバーに問い合わせて対応するIPアドレスを取得し、そのIPアドレスを用いて通信が行われます。\
-/etc/hosts ファイルでDNS解決する。\
-
-異なるブロックで同じserver_nameを指定することはできる。その場合、listenディレクティブで指定されたポートを見て適切なserverブロックが選択される。
-portも同じ場合、locationディレクティブを見て、そのURIで適切なserverブロックが選択される。\
-
-1つのサーバーブロックに対して複数回設定した場合の挙動は不明。しかし、一度に複数のホスト名を設定することはできる。その場合、1つ目がプライマリーサーバーネームになる。\
-
-`Syntax: server name ...;
-Default: server_name "";
-Context: server`
-
-### listen
-サーバーがリクエストを受け取るための、IPのアドレスやポートをセットする。どっちかだけを設定することもでき、その場合はデフォルト値が適応される。アドレスはホスト名を指定することもできます。
-
-重複可能
-
-*client_body_buffer_size*
-
-Syntax: client_body_buffer_size size;
-Default: client_body_buffer_size 8k | 16k;
-Context: http
-
-**client_max_body_size**
-クライアントが送るrequest bodyの最大サイズを設定する。
-これを超えたら、413 errorを返す。
-ブラウザーではこのエラーは正しく表示されません。
-0に設定するとこれによるチェックは無効になります。
-もちろんマイナス値はエラーではじきます。
-
-Syntax: client_max_body_size size;
-Default: client_max_body_size 1m;
-Context: http
-
-**error_page **
-
-指定されたエラーに対して表示されるURIを定義する。
-ex)
-`error_page 404 /404.html
-error_page 500 502 503 504 /50x.html`
-これにより、クライアントのリクエストメソッドがGETメソッドに変更されて、指定されたURLに内部リダイレクトさせる。
-現在のコンテキストにerror_pageディレクティブがあれば、その設定が優先される。現在のコンテキストにerror_pageディレクティブが定義されていない場合に限り、上位コンテキストで定義されものを引き継ぐ。
-
-Syntax: errror_page code ...[=[response]]
-Default: none
-Context: http, server, location
-
-**root**
-Syntax: path
-Default: html
-Context: http, server, location
+* error_pageとreturn の違い\
+error_pageディレクティブはサーバー何でのエラーへの対処を提供し、returnディレクティブはリクエスト全体の制御を直ちに変更します。
