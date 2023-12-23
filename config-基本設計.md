@@ -27,22 +27,34 @@ requestが/i/top.gitだった場合、/data/w3/images/にあるtop.gifファイ�
 Default: none
 Context: location`
 
-*client_body_buffer_size*
+### client_body_buffer_size
+クライアントリクエストボディを読み取るためのバッファサイズを設定します。\
+リクエストボディがバッファよりも大きい場合、ボディ全体またはその一部のみが 一次ファイルに書き込まれます。\
+デフォルトのバッファ サイズは 2 メモリ ページに等しくなります。３２bitだと8kで64bitだと16kです。\
 
-Syntax: client_body_buffer_size size;
+`Syntax: client_body_buffer_size size;
 Default: client_body_buffer_size 8k | 16k;
-Context: http
+Context: http`\
 
-**client_max_body_size**
+### client_body_temp_path
+クライアントのリクエスト本文を保持する一時ファイルを保存するディレクトリを定義します。
+
+`Syntax: client_body_temp_path path [level1 [level2 [level3]]];
+Default: client_body_temp_path client_body_temp;
+Context: http`
+
+### client_header_buffer_size
+
+### client_max_body_size
 クライアントが送るrequest bodyの最大サイズを設定する。
-これを超えたら、413 errorを返す。
-ブラウザーではこのエラーは正しく表示されません。
-0に設定するとこれによるチェックは無効になります。
-もちろんマイナス値はエラーではじきます。
+これを超えたら、413 Payload Too Large を返す。\
+ブラウザーではこのエラーは正しく表示されません。\
+0に設定するとこれによるチェックは無効になります。\
+もちろんマイナス値はエラーではじきます。\
 
 `Syntax: client_max_body_size size;
 Default: client_max_body_size 1m;
-Context: http`
+Context: http`\
 
 ### error_log
 ・概要\
@@ -147,19 +159,10 @@ Context: server`\
 ### try_files
 これ実装するか？たぶん環境変数必要になるからやらない？
 
-### worker_rlimit_nofile
-* 概要
-サーバープロセスが作れるファイルディスクリプタの最大数の制限を変えることができる。
-
-`Syntax: worker_rlimit_nofile number;
-Default: none
-Context: main`
-
 ### worker_connections
 * 概要\
 同時接続数の最大数を設定する。\
 これはクライアントコネクション以外のすべてのコネクションも含んでいる。\
-また、worker_rlimit_nofileで設定された上限は超えられない。\
 
 `Syntax: worker_connections number;
 Default: worker_connections 512;
@@ -176,3 +179,5 @@ Context: main`
 
 * error_pageとreturn の違い\
 error_pageディレクティブはサーバー何でのエラーへの対処を提供し、returnディレクティブはリクエスト全体の制御を直ちに変更します。
+* HTTPステータスコード
+https://developer.mozilla.org/ja/docs/Web/HTTP/Status
