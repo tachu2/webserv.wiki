@@ -113,9 +113,11 @@ ex)
 ```2023/12/19 17:24:15 [debug] 26536#26536: *4 close http connection: 3
 2023/12/19 17:24:15 [info] 26536#26536: *4 client 127.0.0.1 closed keepalive connection```\
 
-```Syntax:	error_log file [level];
+```
+Syntax:	error_log file [level];
 Default:	error_log logs/error.log error;
-Context:	main, http, server, location```\
+Context:	main, http, server, location
+```
 
 ### error_page
 
@@ -130,7 +132,7 @@ ex)\
 Syntax: errror_page code ...[=[response]]
 Default: none
 Context: http, server, location
-```\
+```
 
 ### index
 * 概要\
@@ -140,7 +142,7 @@ Syntax: index file ...;
 Default: index index.html;
 Content: http, server, location
 Module: ngx_http_index_module
-```\
+```
 
 ### keepalive_timeout
 * 概要\
@@ -148,46 +150,55 @@ Module: ngx_http_index_module
 これにより、同じクライアントからの後続のリクエストに対して既存のコネクションを使用するため、オーバーヘッドが減ります。\
 これを設定すると、0を設定するときにkeepaliveが無効となる場合が発生するのでそれでもいいか確認したいです。\
 
-```Syntax: keepalive_timeout timeout [header_timeout];
+```
+Syntax: keepalive_timeout timeout [header_timeout];
 Default: keepalive_timeout 60s;
-Context: http```\
+Context: http
+```
 
 ### listen
 サーバーがリクエストを受け取るための、IPのアドレスやポートをセットする。どっちかだけを設定することもでき、その場合はデフォルト値が適応される。アドレスはホスト名を指定することもできます。\
 アドレスはIPv4/IPv6どちらも可
 重複可能だが、同じポート番号を指定した場合はemergエラー
-```Syntax: listen address[:port] [default_server]
+```
+Syntax: listen address[:port] [default_server]
         listen port [default_server]
 Default: listen *:80
-Context: server```\
+Context: server```
 
 ### return
 * 概要\
 特定の条件に基づいて直ちにリクエストを終了し、クライアントに指定されたステータスコードとメッセージを返します。\
 リクエストを処理する場所であるlocationに直接書かれることが多いので、locationコンテキスト内だけでよいと思う。\
 
-```Syntax:	return code [text]; 404などURLの必要ないコード
-　　　　　　　　　return code URL; 300台などリダイレクト先の必要なもの
-　　　　　　　　　return URL; リダイレクト先
+```
+Syntax:	return code [text]; 404などURLの必要ないコード
+　　　　 return code URL; 300台などリダイレクト先の必要なもの
+　　　　 return URL; リダイレクト先
 Default:	—
-Context:	location```\
+Context:	location
+```
 
 ### root
 * 概要\
 リクエストのルートディレクトリを設定します。
 locationコンテキストでファイルへのパスを指定するときは、rootディレクティブの値にURIを追加するだけで構築されます。また、URIを変更する必要がある場合は、aliasディレクティブを使用する必要があります。\
 
-```Syntax: path
+```
+Syntax: path
 Default: html
-Context: http, server, location```\
+Context: http, server, location
+```
 
 ### send_timeout
 クライアントへの応答送信のタイムアウトを設定します。
 タイムアウトは、連続する2つの書き込み操作の間にのみ設定されます。この時間内にクライアントが何も受信しない場合、接続は閉じます。
 
-```Syntax: send_timeout time;
+```
+Syntax: send_timeout time;
 Default: send_timeout 60s;
-Context: http```\
+Context: http
+```
 
 ### server_name
 * 概要\
@@ -201,9 +212,11 @@ portも同じ場合、locationディレクティブを見て、そのURIで適�
 
 1つのサーバーブロックに対して複数回設定した場合の挙動は不明。しかし、一度に複数のホスト名を設定することはできる。その場合、1つ目がプライマリーサーバーネームになる。\
 
-```Syntax: server name ...;
+```
+Syntax: server name ...;
 Default: server_name "";
-Context: server```\
+Context: server
+```
 
 ### try_files
 これ実装するか？たぶん環境変数必要になるからやらない？
@@ -213,18 +226,22 @@ Context: server```\
 同時接続数の最大数を設定する。\
 これはクライアントコネクション以外のすべてのコネクションも含んでいる。\
 
-```Syntax: worker_connections number;
+```
+Syntax: worker_connections number;
 Default: worker_connections 512;
-Context: main```\
+Context: main
+```
 
 
 ### worker_shutdown_timeout
 * 概要\
 （本当はワーカープロセスを）サーバーをシャットダウンするタイムアウト時間を設定する。\
 これを設定しないにしても、タイムアウト時間は設定してもいいかも？\
-```Syntax: worker_shutdown_timeout time;
+```
+Syntax: worker_shutdown_timeout time;
 Default: none
-Context: main```
+Context: main
+```
 
 * error_pageとreturn の違い\
 error_pageディレクティブはサーバー何でのエラーへの対処を提供し、returnディレクティブはリクエスト全体の制御を直ちに変更します。
