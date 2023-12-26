@@ -41,13 +41,13 @@ server {
       index hello.html;
    }
 } // /home/ayase-mstk/data/image/hello.html を開こうとする。
-```\
 ```
+
 ```
 Syntax: alias path;
 Default: none
 Context: location
-```\
+```
 
 ### auto_index
 * 概要\
@@ -60,23 +60,27 @@ Syntax: autoindex on \| off;
 Default: autoindex off;
 Context: http, server, location
 Module: ngx_http_autoindex_module
-```\
+```
 
 ### client_body_buffer_size
 クライアントリクエストボディを読み取るためのバッファサイズを設定します。\
 リクエストボディがバッファよりも大きい場合、ボディ全体またはその一部のみが 一次ファイルに書き込まれます。\
 デフォルトのバッファ サイズは2メモリ ページに等しくなります。32bitだと8kで64bitだと16kです。\
 
-```Syntax: client_body_buffer_size size;
+```
+Syntax: client_body_buffer_size size;
 Default: client_body_buffer_size 8k | 16k;
-Context: http```\
+Context: http
+```
 
 ### client_body_temp_path
 クライアントのリクエスト本文を保持する一時ファイルを保存するディレクトリを定義します。
 
-```Syntax: client_body_temp_path path [level1 [level2 [level3]]];
+```
+Syntax: client_body_temp_path path [level1 [level2 [level3]]];
 Default: client_body_temp_path client_body_temp;
-Context: http```
+Context: http
+```
 
 ### client_header_buffer_size
 
@@ -87,9 +91,11 @@ Context: http```
 0に設定するとこれによるチェックは無効になります。\
 もちろんマイナス値はエラーではじきます。\
 
-```Syntax: client_max_body_size size;
+```
+Syntax: client_max_body_size size;
 Default: client_max_body_size 1m;
-Context: http```\
+Context: http
+```
 
 ### error_log
 ・概要\
