@@ -42,7 +42,7 @@ server {
    }
 } // /home/ayase-mstk/data/image/hello.html を開こうとする。
 ```\
-
+```
 ```
 Syntax: alias path;
 Default: none
