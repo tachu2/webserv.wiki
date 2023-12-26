@@ -16,7 +16,29 @@ https://nginx.org/en/docs/http/request_processing.html\
 ## directive
 ### access_log
 * 概要\
+リクエストログを出力する。
+処理が終了するlocation contextで書き込まれる。例えば、リダイレクトで処理される場所が変わった場合、元の場所でなく、移動先でログが書き込まれる。
+```
+設定
+server {
+        listen  80;
+        server_name  example.com;
+        root /home/hagewahi/test_nginx;
+        location / {
+                index  index.html;
+        }
+        location /hello {
+                index hello.htm;
+        }
+        location /java {
+                return 301 /hello;
+        }
+}
 
+http://example.com:80/**java/**にアクセス
+
+127.0.0.1 - - [26/Dec/2023:19:56:40 +0900] "GET **/hello/** HTTP/1.1" 200 274 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+```
 
 ### alias
 * 概要\
