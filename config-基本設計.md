@@ -14,34 +14,68 @@ https://nginx.org/en/docs/http/request_processing.html\
 
 
 ## directive
+### access_log
+* 概要\
+
+
 ### alias
 * 概要\
-locationで指定されたpathを置換する.\
+locationで指定されたpathを置換する。\
 ex)\
-`location /i/ {
-  alias /data/w3/images/;
-}`\
-requestが/i/top.gitだった場合、/data/w3/images/にあるtop.gifファイルが送信される。\
+```
+server {
+   root /home/ayase-mstk/nginx;
 
-`Syntax: alias path;
+   location /image {
+      alias /home/ayase-mstk/data/;
+      index hello.html;
+   }
+} // /home/ayase-mstk/data/hello.html を開こうとする。
+
+server {
+   root /home/ayase-mstk/nginx;
+
+   location /image {
+      root /home/ayase-mstk/data/;
+      index hello.html;
+   }
+} // /home/ayase-mstk/data/image/hello.html を開こうとする。
+```\
+
+```Syntax: alias path;
 Default: none
-Context: location`
+Context: location```
+
+### auto_index
+* 概要\
+indexディレクティブがインデックスファイルを表示できない場合、rootにあるディレクトリのリストを表示する。
+スラッシュ文字 (' /') で終わるリクエストを処理し、ディレクトリのリストを作成します。
+
+ex)
+![image](https://github.com/YungTatyu/webserv/assets/76233513/1bccac59-e1ea-4d66-afbc-2e08c99a8e28)
+
+```
+Syntax: autoindex on \| off;
+Default: autoindex off;
+Context: http, server, location
+Module: ngx_http_autoindex_module
+```\
 
 ### client_body_buffer_size
 クライアントリクエストボディを読み取るためのバッファサイズを設定します。\
 リクエストボディがバッファよりも大きい場合、ボディ全体またはその一部のみが 一次ファイルに書き込まれます。\
-デフォルトのバッファ サイズは 2 メモリ ページに等しくなります。３２bitだと8kで64bitだと16kです。\
+デフォルトのバッファ サイズは2メモリ ページに等しくなります。32bitだと8kで64bitだと16kです。\
 
-`Syntax: client_body_buffer_size size;
+```Syntax: client_body_buffer_size size;
 Default: client_body_buffer_size 8k | 16k;
-Context: http`\
+Context: http```\
 
 ### client_body_temp_path
 クライアントのリクエスト本文を保持する一時ファイルを保存するディレクトリを定義します。
 
-`Syntax: client_body_temp_path path [level1 [level2 [level3]]];
+```Syntax: client_body_temp_path path [level1 [level2 [level3]]];
 Default: client_body_temp_path client_body_temp;
-Context: http`
+Context: http```
 
 ### client_header_buffer_size
 
@@ -52,9 +86,9 @@ Context: http`
 0に設定するとこれによるチェックは無効になります。\
 もちろんマイナス値はエラーではじきます。\
 
-`Syntax: client_max_body_size size;
+```Syntax: client_max_body_size size;
 Default: client_max_body_size 1m;
-Context: http`\
+Context: http```\
 
 ### error_log
 ・概要\
@@ -69,28 +103,37 @@ debugはかなり細かいところまでログに出力している（各シス
 リクエストID：リクエストに対する一意のID。これにより特定のリクエストに関するログを追跡できる。\
 コネクションID：クローズされたHTTPコネクションの一意のID。\
 ex)
-`2023/12/19 17:24:15 [debug] 26536#26536: *4 close http connection: 3
-2023/12/19 17:24:15 [info] 26536#26536: *4 client 127.0.0.1 closed keepalive connection`
+```2023/12/19 17:24:15 [debug] 26536#26536: *4 close http connection: 3
+2023/12/19 17:24:15 [info] 26536#26536: *4 client 127.0.0.1 closed keepalive connection```\
 
-`Syntax:	error_log file [level];
+```Syntax:	error_log file [level];
 Default:	error_log logs/error.log error;
-Context:	main, http, server, location`
+Context:	main, http, server, location```\
 
 ### error_page
 
 サーバー内で発生したHTTPエラーステータスコードに対して表示されるエラーページやリダイレクト先を指定する。そのため、主にserverブロック内に配置されることが多い。\
 通常サーバー内でのエラー（500系のエラーに）対するエラーページを指定するのに使用される。\
 ex)\
-`error_page 500 502 503 504 /50x.html`
+```error_page 500 502 503 504 /50x.html```
 これにより、クライアントのリクエストメソッドがGETメソッドに変更されて、指定されたURLに内部リダイレクトさせる。\
 現在のコンテキストにerror_pageディレクティブがあれば、その設定が優先される。現在のコンテキストにerror_pageディレクティブが定義されていない場合に限り、上位コンテキストで定義されものを引き継ぐ。\
 
-`Syntax: errror_page code ...[=[response]]
+```
+Syntax: errror_page code ...[=[response]]
 Default: none
-Context: http, server, location`\
+Context: http, server, location
+```\
 
-### internal
-よくわからない。実装する？
+### index
+* 概要\
+
+```
+Syntax: index file ...;
+Default: index index.html;
+Content: http, server, location
+Module: ngx_http_index_module
+```\
 
 ### keepalive_timeout
 * 概要\
@@ -98,47 +141,46 @@ Context: http, server, location`\
 これにより、同じクライアントからの後続のリクエストに対して既存のコネクションを使用するため、オーバーヘッドが減ります。\
 これを設定すると、0を設定するときにkeepaliveが無効となる場合が発生するのでそれでもいいか確認したいです。\
 
-`Syntax: keepalive_timeout timeout [header_timeout];
+```Syntax: keepalive_timeout timeout [header_timeout];
 Default: keepalive_timeout 60s;
-Context: http`\
+Context: http```\
 
 ### listen
 サーバーがリクエストを受け取るための、IPのアドレスやポートをセットする。どっちかだけを設定することもでき、その場合はデフォルト値が適応される。アドレスはホスト名を指定することもできます。\
 アドレスはIPv4/IPv6どちらも可
 重複可能だが、同じポート番号を指定した場合はemergエラー
-`
-Syntax: listen address[:port] [default_server]
+```Syntax: listen address[:port] [default_server]
         listen port [default_server]
 Default: listen *:80
-Context: server`\
+Context: server```\
 
 ### return
 * 概要\
 特定の条件に基づいて直ちにリクエストを終了し、クライアントに指定されたステータスコードとメッセージを返します。\
 リクエストを処理する場所であるlocationに直接書かれることが多いので、locationコンテキスト内だけでよいと思う。\
 
-`Syntax:	return code [text]; 404などURLの必要ないコード
+```Syntax:	return code [text]; 404などURLの必要ないコード
 　　　　　　　　　return code URL; 300台などリダイレクト先の必要なもの
 　　　　　　　　　return URL; リダイレクト先
 Default:	—
-Context:	location`\
+Context:	location```\
 
 ### root
 * 概要\
 リクエストのルートディレクトリを設定します。
 locationコンテキストでファイルへのパスを指定するときは、rootディレクティブの値にURIを追加するだけで構築されます。また、URIを変更する必要がある場合は、aliasディレクティブを使用する必要があります。\
 
-`Syntax: path
+```Syntax: path
 Default: html
-Context: http, server, location`\
+Context: http, server, location```\
 
 ### send_timeout
 クライアントへの応答送信のタイムアウトを設定します。
 タイムアウトは、連続する2つの書き込み操作の間にのみ設定されます。この時間内にクライアントが何も受信しない場合、接続は閉じます。
 
-`Syntax: send_timeout time;
+```Syntax: send_timeout time;
 Default: send_timeout 60s;
-Context: http`\
+Context: http```\
 
 ### server_name
 * 概要\
@@ -152,9 +194,9 @@ portも同じ場合、locationディレクティブを見て、そのURIで適�
 
 1つのサーバーブロックに対して複数回設定した場合の挙動は不明。しかし、一度に複数のホスト名を設定することはできる。その場合、1つ目がプライマリーサーバーネームになる。\
 
-`Syntax: server name ...;
+```Syntax: server name ...;
 Default: server_name "";
-Context: server`\
+Context: server```\
 
 ### try_files
 これ実装するか？たぶん環境変数必要になるからやらない？
@@ -164,18 +206,18 @@ Context: server`\
 同時接続数の最大数を設定する。\
 これはクライアントコネクション以外のすべてのコネクションも含んでいる。\
 
-`Syntax: worker_connections number;
+```Syntax: worker_connections number;
 Default: worker_connections 512;
-Context: main`
+Context: main```\
 
 
 ### worker_shutdown_timeout
 * 概要\
 （本当はワーカープロセスを）サーバーをシャットダウンするタイムアウト時間を設定する。\
 これを設定しないにしても、タイムアウト時間は設定してもいいかも？\
-`Syntax: worker_shutdown_timeout time;
+```Syntax: worker_shutdown_timeout time;
 Default: none
-Context: main`
+Context: main```
 
 * error_pageとreturn の違い\
 error_pageディレクティブはサーバー何でのエラーへの対処を提供し、returnディレクティブはリクエスト全体の制御を直ちに変更します。
