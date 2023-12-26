@@ -21,6 +21,7 @@ https://nginx.org/en/docs/http/request_processing.html\
 ### alias
 * 概要\
 locationで指定されたpathを置換する。\
+
 ex)\
 ```
 server {
@@ -42,16 +43,16 @@ server {
 } // /home/ayase-mstk/data/image/hello.html を開こうとする。
 ```\
 
-```Syntax: alias path;
+```
+Syntax: alias path;
 Default: none
-Context: location```
+Context: location
+```\
 
 ### auto_index
 * 概要\
-indexディレクティブがインデックスファイルを表示できない場合、rootにあるディレクトリのリストを表示する。
-スラッシュ文字 (' /') で終わるリクエストを処理し、ディレクトリのリストを作成します。
-
-ex)
+indexディレクティブがインデックスファイルを表示できない場合、rootにあるディレクトリのリストを表示する。\
+スラッシュ文字 (' /') で終わるリクエストを処理し、ディレクトリのリストを作成します。\
 ![image](https://github.com/YungTatyu/webserv/assets/76233513/1bccac59-e1ea-4d66-afbc-2e08c99a8e28)
 
 ```
