@@ -53,7 +53,7 @@ Context: location
 * 概要\
 indexディレクティブがインデックスファイルを表示できない場合、rootにあるディレクトリのリストを表示する。\
 スラッシュ文字 (' /') で終わるリクエストを処理し、ディレクトリのリストを作成します。\
-![image](https://github.com/YungTatyu/webserv/assets/76233513/1bccac59-e1ea-4d66-afbc-2e08c99a8e28)
+![image](https://github.com/YungTatyu/webserv/assets/76233513/1c0d309f-45b7-454b-9760-f0a42c9a87f8)
 
 ```
 Syntax: autoindex on \| off;
