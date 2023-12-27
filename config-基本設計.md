@@ -190,7 +190,7 @@ debugはかなり細かいところまでログに出力している（各シス
 コネクションID：クローズされたHTTPコネクションの一意のID。\
 ex)
 ```2023/12/19 17:24:15 [debug] 26536#26536: *4 close http connection: 3
-2023/12/19 17:24:15 [info] 26536#26536: *4 client 127.0.0.1 closed keepalive connection```\
+2023/12/19 17:24:15 [info] 26536#26536: *4 client 127.0.0.1 closed keepalive connection```
 
 ```
 Syntax:	error_log file;
