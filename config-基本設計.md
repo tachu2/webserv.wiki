@@ -1,4 +1,6 @@
 ## Context
+confファイルが空の場合、存在するのはmainコンテキストだけ。
+
 ### server context
 1つの仮想サーバーの設定を行う。\
 IP ベース (IP アドレスに基づく) 仮想サーバーと名前ベース (「ホスト」リクエスト ヘッダー フィールドに基づく) 仮想サーバーの間には明確な区別はありません。代わりに、listenディレクティブはサーバーへの接続を受け入れる必要があるすべてのアドレスとポートを記述し、server_nameディレクティブはすべてのサーバー名をリストします。\
@@ -20,12 +22,8 @@ location = urlだけは採用してもいいかも？
 　リクエストURIと最も長くマッチするlocationブロックを選択する
 2. 優先順位
 = 修飾子（完全一致）がある場合、それが最優先となります。
-それ以外の場合、通常のプレフィックスマッチが適用されます。
-3. 修飾子
- = 修飾子は完全一致を意味し、この場合、その location ブロックが最初にマッチした場合、マッチングは即座に終了します。\
 4. デフォルトのマッチ
-　どのlocationブロックも一致しない場合、デフォルトのlocationブロックが適用される。通常、これは "/" にマッチするものです。location / { ... }もない場合、何も処理は行わず、404エラーを返す。
-
+　どのlocationブロックも一致しない場合、404エラーを返す。\
 
 ```
 Syntax: | location uri { ... }
@@ -101,7 +99,7 @@ Context: location
 ```
 
 ### allow
-指定されたネットワークまたはアドレスへのアクセスを許可する。\
+指定したリクエストの送信元アドレスを許可する。\
 
 ```
 location / {
@@ -133,6 +131,7 @@ Context: http, server, location
 Module: ngx_http_autoindex_module
 ```
 
+以下三つはリクエストをバッファリングしないならいらない。実際に実装するとき改めて考える。
 ### client_body_buffer_size
 クライアントリクエストボディを読み取るためのバッファサイズを設定します。\
 リクエストボディがバッファよりも大きい場合、ボディ全体またはその一部のみが 一次ファイルに書き込まれます。\
@@ -160,19 +159,19 @@ Context: http
 これを超えたら、413 Payload Too Large を返す。\
 ブラウザーではこのエラーは正しく表示されません。\
 0に設定するとこれによるチェックは無効になります。\
-もちろんマイナス値はエラーではじきます。\
+マイナス値はparseでエラーです。\
 
 ```
-Syntax: client_max_body_size size;
+Syntax: client_max_body_size size[k / K / m / M];
 Default: client_max_body_size 1m;
 Context: http
 ```
 
 ### deny
-指定されたネットワークまたはアドレスへのアクセスを拒否する。
+指定したリクエストの送信元アドレスまたはネットワークからの接続を拒否する。
 denyされているクライアントからの接続は403 forbidden。
 ```
-Syntax: deny address \| CIDR \| unix: \| all;
+Syntax: deny address | CIDR | all;
 Default: none
 Context: http, server, location, limit_except
 ```
@@ -216,7 +215,11 @@ Context: server
 
 ### index
 * 概要\
-インデックスとして使用するファイルを定義する。ファイル名には変数を含めることができない。ファイルは順番にチェックされる。リストの最後の要素には絶対パスを持つファイルを指定できる。インデックスファイルを使うと内部リダイレクトが起こり、リクエストは別の場所で処理されることに注意。
+インデックスとして使用するファイルを定義する。\
+順番にファイルを見ていって、見つかったら検索終了し、それを返す。\
+ファイル名には変数を含めることができない。ファイルは順番にチェックされる。\
+リストの最後の要素には絶対パスを持つファイルを指定できる。（インデックスファイルを使うと内部リダイレクトが起こり、リクエストは別の場所で処理されることに注意。\
+
 ```
 Syntax: index file ...;
 Default: index index.html;
@@ -256,12 +259,14 @@ Context: location
 ### listen
 サーバーがリクエストを受け取るための、IPのアドレスやポートをセットする。どっちかだけを設定することもでき、その場合はデフォルト値が適応される。アドレスはホスト名を指定することもできます。\
 アドレスはIPv4/IPv6どちらも可
-重複可能だが、同じポート番号を指定した場合はemergエラー
+重複可能だが、同じポート番号を指定した場合はemergエラー\
+
 ```
 Syntax: listen address[:port] [default_server]
         listen port [default_server]
 Default: listen *:80
-Context: server```
+Context: server
+```
 
 ### return
 * 概要\
@@ -317,8 +322,68 @@ Context: server
 
 ### try_files
 これ実装するか？たぶん環境変数必要になるからやらない？
-try_files ディレクティブはリクエストされたURIに対する代替ファイルやエラーページの指定に使われます。特定のファイルが存在しない場合に代替ページを表示する柔軟性があります。
+try_files ディレクティブはリクエストされたURIに対する代替ファイルやエラーページの指定に使われます。特定のファイルが存在しない場合に代替ページを表示する柔軟性がでる。
 これをなくすのであれば、リクエストされたファイルが存在しない場合に、404エラーをデフォルトで返すことになる。
+
+### use
+使用する接続処理関数を指定する。\
+poll, epoll, kqueue対応予定。\
+
+```
+Syntax: use method;
+Default: none （その環境で一番早い関数が使用される。）
+Context: events
+```
+
+### userid
+クッキーの設定と受信したクッキーのログを有効または無効にします。
+on: バージョン2クッキーの設定と受信クッキーのロギングを有効にします。
+off: クッキーの設定と受け取ったクッキーのロギングを無効にします。
+
+```
+Systax: userid on | off;
+Default: userid off;
+Context: http, server, location
+```
+
+### userid_domain
+クッキーを設定するドメインを定義します。\
+none パラメータはクッキーのドメイン設定を無効にします。
+
+```
+Syntax: userid_domain name | none;
+Default: userid_domain none;
+Context: http, server, location;
+```
+
+### userid_expires
+ブラウザがクッキーを保持する時間を設定します。
+パラメータoffを指定すると、ブラウザセッションの終了時にクッキーの有効期限が切れます。
+
+```
+Syntax: userid_expires time | off;
+Default: userid_expires off;
+Context: http, server, location
+```
+
+### userid_path
+クッキーが設定されるパスを定義します。
+
+```
+Syntax: userid_path path;
+Default: userid_path /;
+Context: http, server, location
+```
+
+### userid_service
+識別子が複数サーバ（サービス）から発行される場合、クライアントの識別子が一意であることを保証するために、各サービスに独自の番号を割り当てる必要があります。\
+バージョン2のクッキーでは、デフォルト値はサーバのIPアドレスの最後の4オクテットから構成される番号です。
+
+```
+Syntax: userid_service number;
+Default: userid_service IP address of the server;
+Context: http, server, location
+```
 
 ### worker_connections
 * 概要\
@@ -332,14 +397,14 @@ Context: main
 ```
 
 
-### worker_shutdown_timeout
-* 概要\
-（本当はワーカープロセスを）サーバーをシャットダウンするタイムアウト時間を設定する。\
-これを設定しないにしても、セッションのタイムアウト時間は設定してもいいかも？\
+* セッションのタイムアウト
+セッションクッキーやセッションIDの有効期限によって決まる。\
+セッションIDを用いたユーザーのセッション管理では、ユーザーがサーバーに対してアクションを行ったタイミングから一定時間経過するとセッションが無効になる。具体的なタイムアウトの設定は、使用しているwebサーバーやアプリケーションフレームワークに依存する。\
+session_timeoutのようなディレクティブをつくってもいいかも？
 ```
-Syntax: worker_shutdown_timeout time;
-Default: none
-Context: main
+Syntax: session_timeout time;
+Default: session_timeout 5s;
+Context: http
 ```
 
 * error_pageとreturn の違い\
