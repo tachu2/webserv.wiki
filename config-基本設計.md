@@ -8,6 +8,31 @@ https://nginx.org/en/docs/http/request_processing.html\
 `nginx: [warn] conflicting server name "" on 0.0.0.0:8080, ignored`
 というエラーを吐く。\
 
+### location
+リクエストURIに応じて設定を行う。\
+locationのネストも本プログラムでは扱わない。\
+location = urlだけは採用してもいいかも？
+=修飾子はURIとlocationの完全一致を定義できるので、完全一致が見つかった場合、検索は終了します。例えば、"/"リクエストが頻繁に発生する場合、location = /を定義すると、最初の比較の直後に検索が終了するので、これらのリクエストの処理が早くなる。\
+
+**URIマッチングの流れ**
+マッチングは、"%XX" 形式でエンコードされたテキストをデコードし、相対パスの構成要素 "." と ".." への参照を解決し、2 つ以上の隣接するスラッシュを 1 つのスラッシュに圧縮した後に、正規化された URI に対して実行されます。(本プログラムでは正規文字は扱わない。)\
+1. 最長一致
+　リクエストURIと最も長くマッチするlocationブロックを選択する
+2. 優先順位
+= 修飾子（完全一致）がある場合、それが最優先となります。
+それ以外の場合、通常のプレフィックスマッチが適用されます。
+3. 修飾子
+ = 修飾子は完全一致を意味し、この場合、その location ブロックが最初にマッチした場合、マッチングは即座に終了します。\
+4. デフォルトのマッチ
+　どのlocationブロックも一致しない場合、デフォルトのlocationブロックが適用される。通常、これは "/" にマッチするものです。location / { ... }もない場合、何も処理は行わず、404エラーを返す。
+
+
+```
+Syntax: | location uri { ... }
+Default: none
+Context: server
+```
+
 ### types context\
 デフォルトで実装\
 随時追加\
@@ -24,9 +49,7 @@ server {
         listen  80;
         server_name  example.com;
         root /home/hagewahi/test_nginx;
-        location / {
-                index  index.html;
-        }
+
         location /hello {
                 index hello.htm;
         }
@@ -35,9 +58,15 @@ server {
         }
 }
 
-http://example.com:80/**java/**にアクセス
+http://example.com:80/java/にアクセス
 
-127.0.0.1 - - [26/Dec/2023:19:56:40 +0900] "GET **/hello/** HTTP/1.1" 200 274 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+127.0.0.1 - - [26/Dec/2023:19:56:40 +0900] "GET /hello/ HTTP/1.1" 200 274 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+```
+
+```
+Syntax: | access_log path [format [buffer=size] [gzip[=level]] [flush=time] [if=condition]];access_log off;
+Default: access_log logs/access.log combined;
+Context: http, server, location, if in location, limit_except
 ```
 
 ### alias
@@ -69,6 +98,26 @@ server {
 Syntax: alias path;
 Default: none
 Context: location
+```
+
+### allow
+指定されたネットワークまたはアドレスへのアクセスを許可する。\
+
+```
+location / {
+   deny   192.168.1.1;
+   allow  192.168.1.0/24;
+   allow  10.1.1.0/16;
+   allow  2001:0db8::/32;
+   deny   all;
+}
+```
+適用されるルールが見つかるまで順番に適用される。この例では、アドレス 192.168.1.1 を除く IPv4 ネットワーク 10.1.1.0/16 と 192.168.1.0/24、および IPv6 ネットワーク 2001:0db8::/32 に対してのみアクセスが許可される。\
+
+```
+Syntax: allow address | CIDR | all;
+Default: none
+Context: http, server, location, limit_except
 ```
 
 ### auto_index
@@ -119,9 +168,18 @@ Default: client_max_body_size 1m;
 Context: http
 ```
 
+### deny
+指定されたネットワークまたはアドレスへのアクセスを拒否する。
+denyされているクライアントからの接続は403 forbidden。
+```
+Syntax: deny address \| CIDR \| unix: \| all;
+Default: none
+Context: http, server, location, limit_except
+```
+
 ### error_log
 ・概要\
-エラー出力先の指定と、エラーレベルの指定。\
+エラー出力先の指定と、エラーレベルは指定できない。\
 エラーレベルは、debug, info, notice, warn, error, crit, alert, or emergがあり、error以上から修正の必要が出てくる。\
 debugはかなり細かいところまでログに出力している（各システムコールの使用だけでなく、各フェーズの報告など）ので、やるとしても完全実装でなく、デバッグに有用なところだけやるとかでもよさそう。\
 
@@ -136,8 +194,8 @@ ex)
 2023/12/19 17:24:15 [info] 26536#26536: *4 client 127.0.0.1 closed keepalive connection```\
 
 ```
-Syntax:	error_log file [level];
-Default:	error_log logs/error.log error;
+Syntax:	error_log file;
+Default:	error_log logs/error.log;
 Context:	main, http, server, location
 ```
 
@@ -153,12 +211,12 @@ ex)\
 ```
 Syntax: errror_page code ...[=[response]]
 Default: none
-Context: http, server, location
+Context: server
 ```
 
 ### index
 * 概要\
-
+インデックスとして使用するファイルを定義する。ファイル名には変数を含めることができない。ファイルは順番にチェックされる。リストの最後の要素には絶対パスを持つファイルを指定できる。インデックスファイルを使うと内部リダイレクトが起こり、リクエストは別の場所で処理されることに注意。
 ```
 Syntax: index file ...;
 Default: index index.html;
@@ -176,6 +234,23 @@ Module: ngx_http_index_module
 Syntax: keepalive_timeout timeout [header_timeout];
 Default: keepalive_timeout 60s;
 Context: http
+```
+
+### limit_except
+locationコンテキスト内で指定されたメソッド以外のすべてのメソッドに対して、allow/denyディレクティブを使って設定を適用します。
+
+```
+limit_except POST {
+   allow 192.168.1.0/32;
+   deny all;
+}
+```
+この設定は192.168.1.0/32からの接続以外において、POSTメソッド以外のリクエストを禁止することになる。
+
+```
+Syntax: limit_except method ... { ... }
+Default: none
+Context: location
 ```
 
 ### listen
@@ -242,6 +317,8 @@ Context: server
 
 ### try_files
 これ実装するか？たぶん環境変数必要になるからやらない？
+try_files ディレクティブはリクエストされたURIに対する代替ファイルやエラーページの指定に使われます。特定のファイルが存在しない場合に代替ページを表示する柔軟性があります。
+これをなくすのであれば、リクエストされたファイルが存在しない場合に、404エラーをデフォルトで返すことになる。
 
 ### worker_connections
 * 概要\
@@ -258,7 +335,7 @@ Context: main
 ### worker_shutdown_timeout
 * 概要\
 （本当はワーカープロセスを）サーバーをシャットダウンするタイムアウト時間を設定する。\
-これを設定しないにしても、タイムアウト時間は設定してもいいかも？\
+これを設定しないにしても、セッションのタイムアウト時間は設定してもいいかも？\
 ```
 Syntax: worker_shutdown_timeout time;
 Default: none
