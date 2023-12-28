@@ -1,6 +1,12 @@
 ## Context
 confファイルが空の場合、存在するのはmainコンテキストだけ。
 
+### main context
+
+### http context
+
+### event context
+
 ### server context
 1つの仮想サーバーの設定を行う。\
 IP ベース (IP アドレスに基づく) 仮想サーバーと名前ベース (「ホスト」リクエスト ヘッダー フィールドに基づく) 仮想サーバーの間には明確な区別はありません。代わりに、listenディレクティブはサーバーへの接続を受け入れる必要があるすべてのアドレスとポートを記述し、server_nameディレクティブはすべてのサーバー名をリストします。\
@@ -32,7 +38,7 @@ Context: server
 ```
 
 ### types context\
-デフォルトで実装\
+デフォルトでserver moduleに実装\
 随時追加\
 
 
@@ -62,7 +68,7 @@ http://example.com:80/java/にアクセス
 ```
 
 ```
-Syntax: | access_log path [format [buffer=size] [gzip[=level]] [flush=time] [if=condition]];access_log off;
+Syntax: access_log path; | access_log off;
 Default: access_log logs/access.log combined;
 Context: http, server, location, if in location, limit_except
 ```
@@ -131,30 +137,38 @@ Context: http, server, location
 Module: ngx_http_autoindex_module
 ```
 
-以下三つはリクエストをバッファリングしないならいらない。実際に実装するとき改めて考える。
+**以下3つのbuffering系はnginxを参考に実装する**
 ### client_body_buffer_size
 クライアントリクエストボディを読み取るためのバッファサイズを設定します。\
 リクエストボディがバッファよりも大きい場合、ボディ全体またはその一部のみが 一次ファイルに書き込まれます。\
-デフォルトのバッファ サイズは2メモリ ページに等しくなります。32bitだと8kで64bitだと16kです。\
+デフォルトのバッファサイズは2メモリページに等しくなります。32bitだと8kで64bitだと16kです。\
 
 ```
-Syntax: client_body_buffer_size size;
+Syntax: client_body_buffer_size size (k | K | m | M);
 Default: client_body_buffer_size 8k | 16k;
 Context: http
 ```
 
 ### client_body_temp_path
+* 概要
 クライアントのリクエスト本文を保持する一時ファイルを保存するディレクトリを定義します。
 
 ```
-Syntax: client_body_temp_path path [level1 [level2 [level3]]];
+Syntax: client_body_temp_path path;
 Default: client_body_temp_path client_body_temp;
 Context: http
 ```
 
 ### client_header_buffer_size
+* 概要
+クライアントのリクエストヘッダを読み込むためのバッファサイズを設定する。ほとんどのリクエストでは、1Kバイトのバッファで十分です。しかし、リクエストに長いクッキーが含まれていたり、WAPクライアントからのリクエストの場合、1Kバイトに収まらないことがあります。リクエスト行やリクエストヘッダーフィールドがこのバッファに収まらない場合、 large_client_header_buffersディレクティブで設定されたより大きなバッファが割り当てられます。
+
+```
+
+```
 
 ### client_max_body_size
+* 概要
 クライアントが送るrequest bodyの最大サイズを設定する。
 これを超えたら、413 Payload Too Large を返す。\
 ブラウザーではこのエラーは正しく表示されません。\
@@ -239,6 +253,21 @@ Module: ngx_http_index_module
 Syntax: keepalive_timeout timeout [header_timeout];
 Default: keepalive_timeout 60s;
 Context: http
+
+重複: 禁止
+```
+
+### large_client_header_buffers
+* 概要
+大きなクライアントリクエストヘッダを読み込むために使用されるバッファの最大数とサイズを設定する。一つの**リクエスト行**が一つのバッファのサイズを超えることはできません。さもないと、414(Request-URI Too Large)エラーがクライアントに返されます。**リクエストヘッダーフィールド**も同様に1つのバッファーのサイズを超えることはできず、さもなければ400(Bad Request)エラーがクライアントに返されます。バッファは必要に応じてのみ割り当てられます。デフォルトでは、バッファサイズは8Kバイトに等しい。リクエスト処理の終了後、コネクションがKeepAlive状態に移行すると、 バッファは解放されます。\
+client_header_buffersも参照すること/
+
+```
+Syntax: large_client_header_buffers number size;
+Default: large_client_header_buffers 4 8k;
+Context: http
+
+重複: 禁止
 ```
 
 ### limit_except
