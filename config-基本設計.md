@@ -1,14 +1,25 @@
 ## Context
-confファイルが空の場合、存在するのはmainコンテキストだけ。
+confファイルが空の場合、存在するのはmainコンテキストだけです。
+main context以外のコンテキストは"{}"で囲まれます。
+以下context levelの高い順に説明します。（eventとhttpは同レベル）
 
 ### main context
-
-### http context
+1つしか存在しえない。
 
 ### event context
+main contextに１つだけ存在します。これがないとparse error。
+逆にこれさえあれば、parse errorは出ない。
+しかし、http contextがないと、接続はできない。（本家nginxではmaster processとworker processはひとつずつ起動している。）
+
+### http context
+main contextに1つだけ存在します。
+event contextとhttp contextがあるだけでも、どこにも接続できない。
 
 ### server context
-1つの仮想サーバーの設定を行う。\
+http contextに複数存在可能。
+1つでもこれがあれば、localhost:80/　に接続できて、デフォルトページが出力される。この時のためにもrootのデフォルトパスは要検討。\
+
+それぞれのserver contextは1つの仮想サーバーの設定を行います。\
 IP ベース (IP アドレスに基づく) 仮想サーバーと名前ベース (「ホスト」リクエスト ヘッダー フィールドに基づく) 仮想サーバーの間には明確な区別はありません。代わりに、listenディレクティブはサーバーへの接続を受け入れる必要があるすべてのアドレスとポートを記述し、server_nameディレクティブはすべてのサーバー名をリストします。\
 どのサーバーがリクエストを処理するかは以下を参照。\
 https://nginx.org/en/docs/http/request_processing.html\
@@ -43,26 +54,29 @@ Context: server
 
 
 ## directive
+Contextの中に表記される。\
+セミコロンで終わる。\
+
 ### access_log
 * 概要\
 リクエストログを出力する。
 処理が終了するlocation contextで書き込まれる。例えば、リダイレクトで処理される場所が変わった場合、元の場所でなく、移動先でログが書き込まれる。
 ```
-設定
+access_log /home/mahayase/www/logs/access.log;
 server {
         listen  80;
         server_name  example.com;
-        root /home/hagewahi/test_nginx;
+        root /home/mahayase/test_nginx;
 
         location /hello {
                 index hello.htm;
         }
         location /java {
+　　　　　　　　 access_log /home/mahayase/www/logs/java.log;
                 return 301 /hello;
         }
 }
-
-http://example.com:80/java/にアクセス
+http://example.com:80/java/にアクセスされ、~/logs/java.logに書き込まれる。
 
 127.0.0.1 - - [26/Dec/2023:19:56:40 +0900] "GET /hello/ HTTP/1.1" 200 274 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 ```
@@ -70,7 +84,11 @@ http://example.com:80/java/にアクセス
 ```
 Syntax: access_log path; | access_log off;
 Default: access_log logs/access.log combined;
-Context: http, server, location, if in location, limit_except
+Context: http, server, location
+
+重複: yes
+　　　context間で重複する場合、より低いレベルのcontextがaccess_logの対象となる。
+　　　同じcontextレベルで複数ある場合、それら全てにログが書き込まれる
 ```
 
 ### alias
@@ -102,6 +120,9 @@ server {
 Syntax: alias path;
 Default: none
 Context: location
+
+重複: yes
+　　　同context内の重複は禁止。
 ```
 
 ### allow
@@ -122,6 +143,8 @@ location / {
 Syntax: allow address | CIDR | all;
 Default: none
 Context: http, server, location, limit_except
+
+重複: yes
 ```
 
 ### auto_index
@@ -135,6 +158,9 @@ Syntax: autoindex on \| off;
 Default: autoindex off;
 Context: http, server, location
 Module: ngx_http_autoindex_module
+
+重複: yes
+　　　同context内での重複は禁止
 ```
 
 **以下3つのbuffering系はnginxを参考に実装する**
@@ -182,6 +208,10 @@ Context: http
 Syntax: client_max_body_size size[k / K / m / M];
 Default: client_max_body_size 1m;
 Context: http
+
+重複: yes
+　　　同context内での重複はno
+　　　contextレベルが低い設定が優先される。
 ```
 
 ### deny
@@ -198,6 +228,8 @@ Context: http, server, location, limit_except
 エラー出力先の指定と、エラーレベルは指定できない。\
 エラーレベルは、debug, info, notice, warn, error, crit, alert, or emergがあり、error以上から修正の必要が出てくる。\
 debugはかなり細かいところまでログに出力している（各システムコールの使用だけでなく、各フェーズの報告など）ので、やるとしても完全実装でなく、デバッグに有用なところだけやるとかでもよさそう。\
+pathのディレクトリが存在しない場合、エラーを出力して終了: error01<br> ファイルが存在しない場合は作成\
+fileのpermissionがない場合（write権限さえあればいい？）は、エラーを出力して終了: error02\
 
 ・ログの書式\
 「年/月/日 時/分/秒 [エラーレベル]: *リクエストID message(: コネクションID)」\
@@ -213,12 +245,16 @@ ex)
 Syntax:	error_log file;
 Default:	error_log logs/error.log;
 Context:	main, http, server, location
+
+重複: yes
+　　　同じpathの設定が異なるcontext間で重複する場合、より低いレベルのcontextがerror_logの対象となる
+　　　同じcontextレベルで複数ある場合、それら全てにエラーが書き込まれる　　　
 ```
 
 ### error_page
 
 サーバー内で発生したHTTPエラーステータスコードに対して表示されるエラーページやリダイレクト先を指定する。そのため、主にserverブロック内に配置されることが多い。\
-通常サーバー内でのエラー（500系のエラーに）対するエラーページを指定するのに使用される。\
+主にサーバー内でのエラー（500系のエラーに）対するエラーページを指定するのに使用される。\
 ex)\
 ```error_page 500 502 503 504 /50x.html```
 これにより、クライアントのリクエストメソッドがGETメソッドに変更されて、指定されたURLに内部リダイレクトさせる。\
@@ -227,7 +263,11 @@ ex)\
 ```
 Syntax: errror_page code ...[=[response]]
 Default: none
-Context: server
+Context: http, server, location
+
+重複: yes
+　　　同じcontextレベルで重複した場合、先に設定してものが適応される。
+　　　contextレベルが低い設定が優先される。
 ```
 
 ### index
@@ -242,6 +282,9 @@ Syntax: index file ...;
 Default: index index.html;
 Content: http, server, location
 Module: ngx_http_index_module
+
+重複: yes
+　　　重複している場合、先に指定されたものが優先される
 ```
 
 ### keepalive_timeout
@@ -253,9 +296,10 @@ Module: ngx_http_index_module
 ```
 Syntax: keepalive_timeout timeout [header_timeout];
 Default: keepalive_timeout 60s;
-Context: http
+Context: http, server, location
 
-重複: 禁止
+重複: yes
+　　　同context内での重複は禁止
 ```
 
 ### large_client_header_buffers
@@ -298,6 +342,9 @@ Syntax: listen address[:port] [default_server]
         listen port [default_server]
 Default: listen *:80
 Context: server
+
+重複: yes
+　　　1つのserver contextには１つのみ。
 ```
 
 ### return
@@ -310,7 +357,10 @@ Syntax:	return code [text]; 404などURLの必要ないコード
 　　　　 return code URL; 300台などリダイレクト先の必要なもの
 　　　　 return URL; リダイレクト先
 Default:	—
-Context:	location
+Context:　location
+
+重複: yes
+　　　重複している場合、先に指定されたものが優先される
 ```
 
 ### root
@@ -319,9 +369,13 @@ Context:	location
 locationコンテキストでファイルへのパスを指定するときは、rootディレクティブの値にURIを追加するだけで構築されます。また、URIを変更する必要がある場合は、aliasディレクティブを使用する必要があります。\
 
 ```
-Syntax: path
-Default: html
+Syntax: root path
+Default: root html　要検討
 Context: http, server, location
+
+重複: yes
+　　　同context内での重複はno
+　　　contextレベルが低い設定が優先される。
 ```
 
 ### send_timeout
@@ -332,6 +386,8 @@ Context: http, server, location
 Syntax: send_timeout time;
 Default: send_timeout 60s;
 Context: http
+
+重複: no
 ```
 
 ### server_name
@@ -350,6 +406,8 @@ portも同じ場合、locationディレクティブを見て、そのURIで適�
 Syntax: server name ...;
 Default: server_name "";
 Context: server
+
+重複: no
 ```
 
 ### try_files
@@ -406,6 +464,8 @@ poll, epoll, kqueue対応予定。\
 Syntax: use method;
 Default: none （その環境で一番早い関数が使用される。）
 Context: events
+
+重複: no
 ```
 
 ### userid
@@ -462,11 +522,14 @@ Context: http, server, location
 * 概要\
 同時接続数の最大数を設定する。\
 これはクライアントコネクション以外のすべてのコネクションも含んでいる。\
+0や負数、非数はエラー
 
 ```
 Syntax: worker_connections number;
 Default: worker_connections 512;
 Context: main
+
+重複: no
 ```
 
 
