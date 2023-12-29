@@ -175,6 +175,8 @@ Default: client_body_buffer_size 8k | 16k;
 Context: http
 ```
 
+重複: no
+
 ### client_body_temp_path
 * 概要
 クライアントのリクエスト本文を保持する一時ファイルを保存するディレクトリを定義します。
@@ -183,6 +185,8 @@ Context: http
 Syntax: client_body_temp_path path;
 Default: client_body_temp_path client_body_temp;
 Context: http
+
+重複: no 全部同じところでバッファ使うことになっちゃう？
 ```
 
 ### client_header_buffer_size
@@ -194,6 +198,8 @@ Context: http
 Syntax: client_header_buffer_size size;
 Default: client_header_buffer_size 1k;
 Context: http
+
+重複: no
 ```
 
 ### client_max_body_size
@@ -221,6 +227,8 @@ denyされているクライアントからの接続は403 forbidden。
 Syntax: deny address | CIDR | all;
 Default: none
 Context: http, server, location, limit_except
+
+重複:　yes
 ```
 
 ### error_log
@@ -247,7 +255,7 @@ Default:	error_log logs/error.log;
 Context:	main, http, server, location
 
 重複: yes
-　　　同じpathの設定が異なるcontext間で重複する場合、より低いレベルのcontextがerror_logの対象となる
+　　　context間で重複する場合、より低いレベルのcontextがerror_logの対象となる
 　　　同じcontextレベルで複数ある場合、それら全てにエラーが書き込まれる　　　
 ```
 
@@ -312,7 +320,7 @@ Syntax: large_client_header_buffers number size;
 Default: large_client_header_buffers 4 8k;
 Context: http
 
-重複: 禁止
+重複: no
 ```
 
 ### limit_except
@@ -330,6 +338,9 @@ limit_except POST {
 Syntax: limit_except method ... { ... }
 Default: none
 Context: location
+
+重複: yes
+　　　同context内の重複はno
 ```
 
 ### listen
@@ -454,6 +465,9 @@ Syntax: try_files file ... uri;
         try_files file ... =code;
 Default: none
 Context: server, location
+
+重複: yes
+　　　同じcontext内の重複は禁止。
 ```
 
 ### use
