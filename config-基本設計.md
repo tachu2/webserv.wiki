@@ -140,7 +140,7 @@ Module: ngx_http_autoindex_module
 **以下3つのbuffering系はnginxを参考に実装する**
 ### client_body_buffer_size
 クライアントリクエストボディを読み取るためのバッファサイズを設定します。\
-リクエストボディがバッファよりも大きい場合、ボディ全体またはその一部のみが 一次ファイルに書き込まれます。\
+リクエストボディがバッファよりも大きい場合、ボディ全体またはその一部のみが client_body_temp_pathで指定された一次ファイルに書き込まれます。\
 デフォルトのバッファサイズは2メモリページに等しくなります。32bitだと8kで64bitだと16kです。\
 
 ```
@@ -161,7 +161,8 @@ Context: http
 
 ### client_header_buffer_size
 * 概要
-クライアントのリクエストヘッダを読み込むためのバッファサイズを設定する。ほとんどのリクエストでは、1Kバイトのバッファで十分です。しかし、リクエストに長いクッキーが含まれていたり、WAP（Wireless Profiled TCP）クライアントからのリクエストの場合、1Kバイトに収まらないことがあります。リクエスト行やリクエストヘッダーフィールドがこのバッファに収まらない場合、 large_client_header_buffersディレクティブで設定されたより大きなバッファが割り当てられます。
+クライアントのリクエストヘッダを読み込むためのバッファサイズを設定する。ほとんどのリクエストでは、1Kバイトのバッファで十分です。しかし、リクエストに長いクッキーが含まれていたり、WAP（Wireless Profiled TCP）クライアントからのリクエストの場合、1Kバイトに収まらないことがあります。リクエスト行やリクエストヘッダーフィールドがこのバッファに収まらない場合、large_client_header_buffersディレクティブで設定された、より大きなバッファが割り当てられます。\
+つまり、client_header_buffer_size < large_client_header_buffersです。
 
 ```
 Syntax: client_header_buffer_size size;
@@ -199,9 +200,7 @@ Context: http, server, location, limit_except
 debugはかなり細かいところまでログに出力している（各システムコールの使用だけでなく、各フェーズの報告など）ので、やるとしても完全実装でなく、デバッグに有用なところだけやるとかでもよさそう。\
 
 ・ログの書式\
-「年/月/日 時/分/秒 [エラーレベル] プロセスID#スレッドID: *リクエストID message(: コネクションID)」\
-プロセスID：nginxのプロセスID　今回は1プロセスだからいらないかも？\
-スレッドID：nginxのプロセスがスレッドを使っていたら表示される。今回はいらない？\
+「年/月/日 時/分/秒 [エラーレベル]: *リクエストID message(: コネクションID)」\
 リクエストID：リクエストに対する一意のID。これにより特定のリクエストに関するログを追跡できる。\
 コネクションID：クローズされたHTTPコネクションの一意のID。\
 ex)
@@ -354,9 +353,50 @@ Context: server
 ```
 
 ### try_files
-これ実装するか？たぶん環境変数必要になるからやらない？
-try_files ディレクティブはリクエストされたURIに対する代替ファイルやエラーページの指定に使われます。特定のファイルが存在しない場合に代替ページを表示する柔軟性がでる。
-これをなくすのであれば、リクエストされたファイルが存在しない場合に、404エラーをデフォルトで返すことになる。
+指定された順番でファイルの存在を確認し、最初に見つかったファイルをリクエスト処理に使用する。
+ファイルへのパスは、rootディレクティブとaliasディレクティブに従って、 fileパラメータから構築される。\
+"uri/"のように、uriの最後にスラッシュを指定することで、ディレクトリの存在を確認することができる。\
+最後のパラメータには、コードも指定できる。\
+ファイルが1つも見つからなかった場合は、コードを指定しなければ、最後のパラメータで指定されたuriへの内部リダイレクトが行われる。\
+ex)
+```
+root /home/mahayase/www;
+location /hello {
+   try_files nothing.html /goodnight;
+}
+location /goodnight {
+   index goodnight.html;
+}
+
+/helloへのリクエストは、nothing.htmlがなければ、最後のパラメータである/goodnightへ内部リダイレクトされ、location /goodnightで処理される。
+もちろん最後のパラメータをディレクトリでなく、ファイルにすれば、リダイレクトはされずにそれを表示する。
+```
+
+try_filesでcodeが指定されずに、指定されたファイルやディレクトリが見つからなければ、404 File not Foundや500 Internal Server Errorなどその状況に即したエラーページが表示される。
+```
+root /home/mahayase/www;
+location /hello {
+   try_files nothing.html /nothing;
+}
+/helloへのリクエストは505表示する。
+```
+
+環境変数の利用は禁止。ちなみに$uri=rootディレクトリ+locationディレクトリ
+ex)
+```
+root /home/mahayase/www;
+location /hello {
+   try_files $uri/index.html;
+}
+この時のtry_filesが示すところは、/home/mahayase/www/hello/index.htmlである。
+```
+
+```
+Syntax: try_files file ... uri;
+        try_files file ... =code;
+Default: none
+Context: server, location
+```
 
 ### use
 使用する接続処理関数を指定する。\
@@ -442,5 +482,6 @@ Context: http
 
 * error_pageとreturn の違い\
 error_pageディレクティブはサーバー何でのエラーへの対処を提供し、returnディレクティブはリクエスト全体の制御を直ちに変更します。
+* client_body_timeout、client_header_timeoutはデフォルト実装でいいと思う。
 * HTTPステータスコード
 https://developer.mozilla.org/ja/docs/Web/HTTP/Status
