@@ -50,12 +50,15 @@ Context: server
 
 ### types context\
 デフォルトでserver moduleに実装\
-随時追加\
 
 
 ## directive
 Contextの中に表記される。\
-セミコロンで終わる。\
+セミコロンで終わる。
+
+### sizeとtimeの表記について
+* time:"ms" / "s" / "m" / "h"
+* size: "k" / "K" / "m" / "M"
 
 ### access_log
 * 概要\
