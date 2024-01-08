@@ -30,16 +30,12 @@ https://nginx.org/en/docs/http/request_processing.html\
 ### location
 リクエストURIに応じて設定を行う。\
 locationのネストも本プログラムでは扱わない。\
-location = urlだけは採用してもいいかも？
-=修飾子はURIとlocationの完全一致を定義できるので、完全一致が見つかった場合、検索は終了します。例えば、"/"リクエストが頻繁に発生する場合、location = /を定義すると、最初の比較の直後に検索が終了するので、これらのリクエストの処理が早くなる。\
 
 **URIマッチングの流れ**
 マッチングは、"%XX" 形式でエンコードされたテキストをデコードし、相対パスの構成要素 "." と ".." への参照を解決し、2 つ以上の隣接するスラッシュを 1 つのスラッシュに圧縮した後に、正規化された URI に対して実行されます。(本プログラムでは正規文字は扱わない。)\
 1. 最長一致
 　リクエストURIと最も長くマッチするlocationブロックを選択する
-2. 優先順位
-= 修飾子（完全一致）がある場合、それが最優先となります。
-4. デフォルトのマッチ
+2. デフォルトのマッチ
 　どのlocationブロックも一致しない場合、404エラーを返す。\
 
 ```
@@ -54,11 +50,12 @@ Context: server
 
 ## directive
 Contextの中に表記される。\
-セミコロンで終わる。
+セミコロンで終わる。\
+syntaxに出てくるcodeはHTTPステータスコードを指す。<br>
 
-### sizeとtimeの表記について
-* time:"ms" / "s" / "m" / "h"
-* size: "k" / "K" / "m" / "M"
+* sizeとtimeで許可する単位
+time: "ms" / "s" / "m" / "h"
+size: "k" / "K" / "m" / "M"
 
 ### access_log
 * 概要\
@@ -130,6 +127,8 @@ Context: location
 
 ### allow
 指定したリクエストの送信元アドレスを許可する。\
+CIDRはsubnet maskの値を/を挟んで表します。<br>
+allはどのIPアドレスからのアクセスも許可します。<br>
 
 ```
 location / {
@@ -211,10 +210,9 @@ Context: http
 これを超えたら、413 Payload Too Large を返す。\
 ブラウザーではこのエラーは正しく表示されません。\
 0に設定するとこれによるチェックは無効になります。\
-マイナス値はparseでエラーです。\
 
 ```
-Syntax: client_max_body_size size[k / K / m / M];
+Syntax: client_max_body_size size[k / K / m / M]; (size >= 0)
 Default: client_max_body_size 1m;
 Context: http
 
@@ -225,7 +223,9 @@ Context: http
 
 ### deny
 指定したリクエストの送信元アドレスまたはネットワークからの接続を拒否する。
-denyされているクライアントからの接続は403 forbidden。
+denyされているクライアントからの接続は403 forbidden。<br?
+CIDRはsubnet maskの値を/を挟んで表します。<br>
+allはどのIPアドレスからのアクセスも許可します。<br>
 ```
 Syntax: deny address | CIDR | all;
 Default: none
@@ -237,8 +237,7 @@ Context: http, server, location, limit_except
 ### error_log
 ・概要\
 エラー出力先の指定と、エラーレベルは指定できない。\
-エラーレベルは、debug, info, notice, warn, error, crit, alert, or emergがあり、error以上から修正の必要が出てくる。\
-debugはかなり細かいところまでログに出力している（各システムコールの使用だけでなく、各フェーズの報告など）ので、やるとしても完全実装でなく、デバッグに有用なところだけやるとかでもよさそう。\
+エラーレベルは、warn, error, emergがある。\
 pathのディレクトリが存在しない場合、エラーを出力して終了: error01<br> ファイルが存在しない場合は作成\
 fileのpermissionがない場合（write権限さえあればいい？）は、エラーを出力して終了: error02\
 
@@ -248,8 +247,7 @@ fileのpermissionがない場合（write権限さえあればいい？）は、�
 コネクションID：クローズされたHTTPコネクションの一意のID。\
 ex)
 ```
-2023/12/19 17:24:15 [debug] 26536#26536: *4 close http connection: 3
-2023/12/19 17:24:15 [info] 26536#26536: *4 client 127.0.0.1 closed keepalive connection
+2024/01/08 16:04:42 [error]: *3 directory index of "/home/hagewahi/test_nginx/hello/" is forbidden, client: 127.0.0.1, server: , request: "GET /hello/ HTTP/1.1", host: "localhost"
 ```
 
 ```
@@ -265,9 +263,8 @@ Context:	main, http, server, location
 ### error_page
 
 サーバー内で発生したHTTPエラーステータスコードに対して表示されるエラーページやリダイレクト先を指定する。そのため、主にserverブロック内に配置されることが多い。\
-主にサーバー内でのエラー（500系のエラーに）対するエラーページを指定するのに使用される。\
-ex)\
-```error_page 500 502 503 504 /50x.html```
+主にサーバー内でのエラー（500系のエラーに）対するエラーページを指定するのに使用されることが多い。\
+ex) ```error_page 500 502 503 504 /50x.html```<br>
 これにより、クライアントのリクエストメソッドがGETメソッドに変更されて、指定されたURLに内部リダイレクトさせる。\
 現在のコンテキストにerror_pageディレクティブがあれば、その設定が優先される。現在のコンテキストにerror_pageディレクティブが定義されていない場合に限り、上位コンテキストで定義されものを引き継ぐ。\
 
@@ -302,7 +299,7 @@ Module: ngx_http_index_module
 * 概要\
 クライアントとのTCPコネクションをどれだけの期間保持するか（タイムアウトまでの期間）設定する。\
 これにより、同じクライアントからの後続のリクエストに対して既存のコネクションを使用するため、オーバーヘッドが減ります。\
-これを設定すると、0を設定するときにkeepaliveが無効となる場合が発生するのでそれでもいいか確認したいです。\
+0を設定するとkeepaliveが無効。\
 
 ```
 Syntax: keepalive_timeout timeout [header_timeout];
@@ -354,7 +351,7 @@ Context: location
 ```
 Syntax: listen address[:port] [default_server]
         listen port [default_server]
-Default: listen *:80
+Default: listen 127.0.0.1:80
 Context: server
 
 重複: yes
@@ -365,10 +362,12 @@ Context: server
 * 概要\
 特定の条件に基づいて直ちにリクエストを終了し、クライアントに指定されたステータスコードとメッセージを返します。\
 リクエストを処理する場所であるlocationに直接書かれることが多いので、locationコンテキスト内だけでよいと思う。\
+300台のHTMLコードなどリダイレクト先が必要な場合は、URLを追記する必要がある。<br>
+逆に必要のないコードの場合は、テキストとして扱われる。
 
 ```
-Syntax:	return code [text]; 404などURLの必要ないコード
-　　　　 return code URL; 300台などリダイレクト先の必要なもの
+Syntax:	return code [text];
+　　　　 return code URL;
 　　　　 return URL; リダイレクト先
 Default:	—
 Context:　location
@@ -494,6 +493,9 @@ off: クッキーの設定と受け取ったクッキーのロギングを無効
 Systax: userid on | off;
 Default: userid off;
 Context: http, server, location
+
+重複: yes
+　　　重複している場合、先に指定されたものが優先される
 ```
 
 ### userid_domain
@@ -503,7 +505,10 @@ none パラメータはクッキーのドメイン設定を無効にします。
 ```
 Syntax: userid_domain name | none;
 Default: userid_domain none;
-Context: http, server, location;
+Context: http, server, location
+
+重複: yes
+　　　重複している場合、先に指定されたものが優先される
 ```
 
 ### userid_expires
@@ -514,6 +519,9 @@ Context: http, server, location;
 Syntax: userid_expires time | off;
 Default: userid_expires off;
 Context: http, server, location
+
+重複: yes
+　　　重複している場合、先に指定されたものが優先される
 ```
 
 ### userid_path
@@ -523,6 +531,9 @@ Context: http, server, location
 Syntax: userid_path path;
 Default: userid_path /;
 Context: http, server, location
+
+重複: yes
+　　　重複している場合、先に指定されたものが優先される
 ```
 
 ### userid_service
@@ -533,6 +544,9 @@ Context: http, server, location
 Syntax: userid_service number;
 Default: userid_service IP address of the server;
 Context: http, server, location
+
+重複: yes
+　　　重複している場合、先に指定されたものが優先される
 ```
 
 ### worker_connections
