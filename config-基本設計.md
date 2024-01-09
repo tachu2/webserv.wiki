@@ -227,7 +227,7 @@ Context: http, server, location, limit_except
 エラー出力先の指定と、エラーレベルは指定できない。<br>
 エラーレベルは、warn, error, emergがある。<br>
 pathのディレクトリが存在しない場合、エラーを出力して終了: error01<br> ファイルが存在しない場合は作成<br>
-fileのpermissionがない場合（write権限さえあればいい？）は、エラーを出力して終了: error02<br>
+fileのpermissionがない場合（write権限）は、エラーを出力して終了: error02<br>
 
 ・ログの書式<br>
 「年/月/日 時/分/秒 [エラーレベル]: *リクエストID message(: コネクションID)」<br>
