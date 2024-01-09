@@ -32,12 +32,9 @@ https://nginx.org/en/docs/http/request_processing.html<br>
 locationのネストも本プログラムでは扱わない。<br>
 
 **URIマッチングの流れ**
-マッチングは、"%XX" 形式でエンコードされたテキストをデコードし、相対パスの構成要素 "." と ".." への参照を解決し、2 つ以上の隣接するスラッシュを 1 つのスラッシュに圧縮した後に、正規化された URI に対して実行されます。(本プログラムでは正規文字は扱わない。)<br>
-1. 最長一致
-　リクエストURIと最も長くマッチするlocationブロックを選択する
-2. デフォルトのマッチ
-　どのlocationブロックも一致しない場合、404エラーを返す。<br>
-
+1. root-directiveを参照し、uriを生成する
+2. root-directiveが存在しない場合、defaultのuriを参照する
+3. uriが完全に一致する場合、それがレスポンスになる
 ```
 Syntax: | location uri { ... }
 Default: none
