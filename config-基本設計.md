@@ -462,7 +462,7 @@ Context: server, location
 
 ### use
 使用する接続処理関数を指定する。<br>
-poll, epoll, kqueue対応予定。<br>
+select, poll, epoll, kqueueを対応<br>
 
 ```
 Syntax: use method;
