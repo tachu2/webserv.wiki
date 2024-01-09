@@ -44,18 +44,9 @@ Default: none
 Context: server
 ```
 
-### types context
-デフォルトでserver moduleに実装<br>
-
-
 ## directive
 Contextの中に表記される。<br>
 セミコロンで終わる。<br>
-syntaxに出てくるcodeはHTTPステータスコードを指す。<br>
-
-* sizeとtimeで許可する単位
-time: "ms" / "s" / "m" / "h"
-size: "k" / "K" / "m" / "M"
 
 ### access_log
 * 概要
@@ -579,3 +570,23 @@ error_pageディレクティブはサーバー何でのエラーへの対処を�
 * client_body_timeout、client_header_timeoutはデフォルト実装でいいと思う。
 * HTTPステータスコード
 https://developer.mozilla.org/ja/docs/Web/HTTP/Status
+
+## unit
+- size
+  - size >= 0
+  - default unit: bytes
+  - 指定可能な単位
+    - kilobytes: "k" or "K"
+    - megabytes: "m" or "M"
+
+- time
+  - time >= 0
+  - default unit: seconds
+  - 指定可能な単位
+    - milliseconds: "ms"
+    - seconds: "s"
+    - hours: "h"
+    - days: "d"
+
+- code
+  - range: 100 ~ 599
