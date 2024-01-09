@@ -211,7 +211,7 @@ Context: http
 
 ### deny
 指定したリクエストの送信元アドレスまたはネットワークからの接続を拒否する。
-denyされているクライアントからの接続は403 forbidden。<br?
+denyされているクライアントからの接続は403 forbidden。<br>
 CIDRはsubnet maskの値を/を挟んで表します。<br>
 allはどのIPアドレスからのアクセスも許可します。<br>
 ```
@@ -462,6 +462,7 @@ Context: server, location
 
 ### use
 使用する接続処理関数を指定する。<br>
+####対応するmethod
 select, poll, epoll, kqueueを対応<br>
 
 ```
