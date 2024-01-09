@@ -591,3 +591,10 @@ https://developer.mozilla.org/ja/docs/Web/HTTP/Status
 
 - code
   - range: 100 ~ 599
+
+## コメントアウト
+- #でコメントアウトする
+```
+events {}
+# this is a commant
+```
