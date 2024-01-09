@@ -156,7 +156,7 @@ indexディレクティブがインデックスファイルを表示できない
 ![image](https://github.com/YungTatyu/webserv/assets/76233513/1c0d309f-45b7-454b-9760-f0a42c9a87f8)
 
 ```
-Syntax: autoindex on \| off;
+Syntax: autoindex on | off;
 Default: autoindex off;
 Context: http, server, location
 Module: ngx_http_autoindex_module
