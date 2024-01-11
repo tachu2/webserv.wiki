@@ -4,7 +4,7 @@
 - 以下context levelの高い順（eventとhttpは同レベル）
 
 ### main context
-1つしか存在しえない。
+- 1つしか存在しえない
 
 ### event context
 - main contextに１つだけ存在する
