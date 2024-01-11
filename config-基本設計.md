@@ -550,7 +550,7 @@ Context: http, server, location
 ```
 Syntax: worker_connections number;
 Default: worker_connections 512;
-Context: main
+Context: events
 
 重複: no
 ```
