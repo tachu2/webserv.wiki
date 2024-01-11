@@ -1,23 +1,23 @@
 ## Context
-confファイルが空の場合、存在するのはmainコンテキストだけです。
-main context以外のコンテキストは"{}"で囲まれます。
-以下context levelの高い順に説明します。（eventとhttpは同レベル）
+- confファイルが空の場合、存在するのはmainコンテキストのみ
+- main context以外のコンテキストは"{}"で囲まれる
+- 以下context levelの高い順（eventとhttpは同レベル）
 
 ### main context
 1つしか存在しえない。
 
 ### event context
-main contextに１つだけ存在します。これがないとparse error。
-逆にこれさえあれば、parse errorは出ない。
-しかし、http contextがないと、接続はできない。（本家nginxではmaster processとworker processはひとつずつ起動している。）
+- main contextに１つだけ存在する
+- 必ず必要で、存在しない場合は、parse error
+- http contextがないと、接続はできない（本家nginxではmaster processとworker processはひとつずつ起動している。）
 
 ### http context
-main contextに1つだけ存在します。
-event contextとhttp contextがあるだけでも、どこにも接続できない。
+- main contextに1つだけ存在する
+- event contextとhttp contextがあるだけでも、どこにも接続できない
 
 ### server context
-http contextに複数存在可能。
-1つでもこれがあれば、localhost:80/　に接続できて、デフォルトページが出力される。この時のためにもrootのデフォルトパスは要検討。<br>
+- http contextに複数存在可能
+- 1つでも存在すれば、localhost:80/　に接続でき、デフォルトページが出力される
 
 それぞれのserver contextは1つの仮想サーバーの設定を行います。<br>
 IP ベース (IP アドレスに基づく) 仮想サーバーと名前ベース (「ホスト」リクエスト ヘッダー フィールドに基づく) 仮想サーバーの間には明確な区別はありません。代わりに、listenディレクティブはサーバーへの接続を受け入れる必要があるすべてのアドレスとポートを記述し、server_nameディレクティブはすべてのサーバー名をリストします。<br>
@@ -28,8 +28,8 @@ https://nginx.org/en/docs/http/request_processing.html<br>
 というエラーを吐く。<br>
 
 ### location
-リクエストURIに応じて設定を行う。<br>
-locationのネストも本プログラムでは扱わない。<br>
+- リクエストURIに応じて設定を行う
+- locationのネストも本プログラムでは扱わない
 
 **URIマッチングの流れ**
 1. root-directiveを参照し、uriを生成する
