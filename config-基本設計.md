@@ -41,6 +41,18 @@ Default: none
 Context: server
 ```
 
+### limit_except
+- locationコンテキスト内に複数存在可能
+- 指定されたメソッド以外のすべてのメソッドに対して、allow/denyディレクティブを使って設定を適用
+
+```
+limit_except POST {
+   allow 192.168.1.0/32;
+   deny all;
+}
+```
+この設定は192.168.1.0/32からの接続以外において、POSTメソッド以外のリクエストを禁止することになる。
+
 ## directive
 Contextの中に表記される。<br>
 セミコロンで終わる。<br>
@@ -269,26 +281,6 @@ Context: http, server, location
 
 重複: yes
 　　　同context内での重複は禁止
-```
-
-### limit_except
-locationコンテキスト内で指定されたメソッド以外のすべてのメソッドに対して、allow/denyディレクティブを使って設定を適用します。
-
-```
-limit_except POST {
-   allow 192.168.1.0/32;
-   deny all;
-}
-```
-この設定は192.168.1.0/32からの接続以外において、POSTメソッド以外のリクエストを禁止することになる。
-
-```
-Syntax: limit_except method ... { ... }
-Default: none
-Context: location
-
-重複: yes
-　　　同context内の重複はno
 ```
 
 ### listen
