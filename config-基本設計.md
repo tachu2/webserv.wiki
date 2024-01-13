@@ -3,19 +3,19 @@
 - main context以外のコンテキストは"{}"で囲まれる
 - 以下context levelの高い順（eventsとhttpは同レベル）
 
-### main context
+### main
 - 1つしか存在しえない
 
-### events context
+### events
 - main contextに１つだけ存在する
 - 必ず必要で、存在しない場合は、parse error
 - http contextがないと、接続はできない（本家nginxではmaster processとworker processはひとつずつ起動している。）
 
-### http context
+### http
 - main contextに1つだけ存在する
 - events contextとhttp contextがあるだけでも、どこにも接続できない
 
-### server context
+### server
 - http contextに複数存在可能
 - 1つでも存在すれば、localhost:80/　に接続でき、デフォルトページが出力される
 
