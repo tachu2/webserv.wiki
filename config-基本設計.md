@@ -149,7 +149,7 @@ Context: http, server, location, limit_except
 重複: yes
 ```
 
-### auto_index
+### autoindex
 * 概要
 indexディレクティブがインデックスファイルを表示できない場合、rootにあるディレクトリのリストを表示する。<br>
 スラッシュ文字 (' /') で終わるリクエストを処理し、ディレクトリのリストを作成します。<br>
