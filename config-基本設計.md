@@ -519,7 +519,7 @@ Context: events
 * セッションのタイムアウト
 セッションクッキーやセッションIDの有効期限によって決まる。<br>
 セッションIDを用いたユーザーのセッション管理では、ユーザーがサーバーに対してアクションを行ったタイミングから一定時間経過するとセッションが無効になる。具体的なタイムアウトの設定は、使用しているwebサーバーやアプリケーションフレームワークに依存する。<br>
-session_timeoutのようなディレクティブをつくってもいいかも？
+
 ```
 Syntax: session_timeout time;
 Default: session_timeout 5s;
@@ -528,9 +528,6 @@ Context: http
 
 * error_pageとreturn の違い
 error_pageディレクティブはサーバー何でのエラーへの対処を提供し、returnディレクティブはリクエスト全体の制御を直ちに変更します。
-* client_body_timeout、client_header_timeoutはデフォルト実装でいいと思う。
-* HTTPステータスコード
-https://developer.mozilla.org/ja/docs/Web/HTTP/Status
 
 ## unit
 - size
