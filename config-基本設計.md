@@ -153,20 +153,6 @@ Module: ngx_http_autoindex_module
 　　　同context内での重複は禁止
 ```
 
-**以下3つのbuffering系はnginxを参考に実装する**
-### client_body_buffer_size
-クライアントリクエストボディを読み取るためのバッファサイズを設定します。<br>
-リクエストボディがバッファよりも大きい場合、ボディ全体またはその一部のみが client_body_temp_pathで指定された一次ファイルに書き込まれます。
-デフォルトのバッファサイズは2メモリページに等しくなります。32bitだと8kで64bitだと16kです。<br>
-
-```
-Syntax: client_body_buffer_size size (k | K | m | M);
-Default: client_body_buffer_size 8k | 16k;
-Context: http
-```
-
-重複: no
-
 ### client_body_temp_path
 * 概要
 クライアントのリクエスト本文を保持する一時ファイルを保存するディレクトリを定義します。
@@ -177,19 +163,6 @@ Default: client_body_temp_path client_body_temp;
 Context: http
 
 重複: no 全部同じところでバッファ使うことになっちゃう？
-```
-
-### client_header_buffer_size
-* 概要
-クライアントのリクエストヘッダを読み込むためのバッファサイズを設定する。ほとんどのリクエストでは、1Kバイトのバッファで十分です。しかし、リクエストに長いクッキーが含まれていたり、WAP（Wireless Profiled TCP）クライアントからのリクエストの場合、1Kバイトに収まらないことがあります。リクエスト行やリクエストヘッダーフィールドがこのバッファに収まらない場合、large_client_header_buffersディレクティブで設定された、より大きなバッファが割り当てられます。<br>
-つまり、client_header_buffer_size < large_client_header_buffersです。
-
-```
-Syntax: client_header_buffer_size size;
-Default: client_header_buffer_size 1k;
-Context: http
-
-重複: no
 ```
 
 ### client_max_body_size
@@ -298,19 +271,6 @@ Context: http, server, location
 　　　同context内での重複は禁止
 ```
 
-### large_client_header_buffers
-* 概要
-大きなクライアントリクエストヘッダ（例：GET /index.html HTTP/1.1）を読み込むために使用されるバッファの最大数とサイズを設定する。一つの**リクエスト行**が一つのバッファのサイズを超えることはできません。さもないと、414(Request-URI Too Large)エラーがクライアントに返されます。**リクエストヘッダーフィールド**も同様に1つのバッファーのサイズを超えることはできず、さもなければ400(Bad Request)エラーがクライアントに返されます。バッファは必要に応じてのみ割り当てられます。デフォルトでは、バッファサイズは8Kバイトに等しい。リクエスト処理の終了後、コネクションがKeepAlive状態に移行すると、 バッファは解放されます。KeepAlive状態がオフであれば、リクエスト処理終了後すぐに解放される。<br>
-client_header_buffersも参照すること<br>
-
-```
-Syntax: large_client_header_buffers number size;
-Default: large_client_header_buffers 4 8k;
-Context: http
-
-重複: no
-```
-
 ### limit_except
 locationコンテキスト内で指定されたメソッド以外のすべてのメソッドに対して、allow/denyディレクティブを使って設定を適用します。
 
@@ -371,7 +331,7 @@ locationコンテキストでファイルへのパスを指定するときは、
 
 ```
 Syntax: root path
-Default: root html　要検討
+Default: root html
 Context: http, server, location
 
 重複: yes
