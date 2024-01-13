@@ -1,19 +1,19 @@
 ## Context
 - confファイルが空の場合、存在するのはmainコンテキストのみ
 - main context以外のコンテキストは"{}"で囲まれる
-- 以下context levelの高い順（eventとhttpは同レベル）
+- 以下context levelの高い順（eventsとhttpは同レベル）
 
 ### main context
 - 1つしか存在しえない
 
-### event context
+### events context
 - main contextに１つだけ存在する
 - 必ず必要で、存在しない場合は、parse error
 - http contextがないと、接続はできない（本家nginxではmaster processとworker processはひとつずつ起動している。）
 
 ### http context
 - main contextに1つだけ存在する
-- event contextとhttp contextがあるだけでも、どこにも接続できない
+- events contextとhttp contextがあるだけでも、どこにも接続できない
 
 ### server context
 - http contextに複数存在可能
