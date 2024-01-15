@@ -165,18 +165,6 @@ Module: ngx_http_autoindex_module
 　　　同context内での重複は禁止
 ```
 
-### client_body_temp_path
-* 概要
-クライアントのリクエスト本文を保持する一時ファイルを保存するディレクトリを定義します。
-
-```
-Syntax: client_body_temp_path path;
-Default: client_body_temp_path client_body_temp;
-Context: http
-
-重複: no 全部同じところでバッファ使うことになっちゃう？
-```
-
 ### client_max_body_size
 * 概要
 クライアントが送るrequest bodyの最大サイズを設定する。
