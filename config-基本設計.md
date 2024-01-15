@@ -295,7 +295,6 @@ Default: listen 127.0.0.1:80
 Context: server
 
 重複: yes
-　　　1つのserver contextには１つのみ。
 ```
 
 ### return
