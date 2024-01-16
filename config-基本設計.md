@@ -426,7 +426,7 @@ Default: userid off;
 Context: http, server, location
 
 重複: yes
-　　　重複している場合、先に指定されたものが優先される
+　　　同じcontext内の重複は禁止。
 ```
 
 ### userid_domain
@@ -439,7 +439,7 @@ Default: userid_domain none;
 Context: http, server, location
 
 重複: yes
-　　　重複している場合、先に指定されたものが優先される
+　　　同じcontext内の重複は禁止。
 ```
 
 ### userid_expires
@@ -452,7 +452,7 @@ Default: userid_expires off;
 Context: http, server, location
 
 重複: yes
-　　　重複している場合、先に指定されたものが優先される
+　　　同じcontext内の重複は禁止。
 ```
 
 ### userid_path
@@ -464,7 +464,7 @@ Default: userid_path /;
 Context: http, server, location
 
 重複: yes
-　　　重複している場合、先に指定されたものが優先される
+　　　同じcontext内の重複は禁止。
 ```
 
 ### userid_service
@@ -477,7 +477,7 @@ Default: userid_service IP address of the server;
 Context: http, server, location
 
 重複: yes
-　　　重複している場合、先に指定されたものが優先される
+　　　同じcontext内の重複は禁止。
 ```
 
 ### worker_connections
