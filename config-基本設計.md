@@ -54,8 +54,8 @@ limit_except POST {
 この設定は192.168.1.0/32からの接続以外において、POSTメソッド以外のリクエストを禁止することになる。
 
 ## directive
-Contextの中に表記される。<br>
-セミコロンで終わる。<br>
+- Contextの中に表記される
+- セミコロン終端
 
 ### access_log
 * 概要
