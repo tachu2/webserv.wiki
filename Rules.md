@@ -7,7 +7,9 @@ issue6-rule_making-branch_name
 # commit massage rules
 * Git絵文字
 ```
+🌱 :seedling: Add or new files/directories.
 🐛 :bug: Fix a bug.
+⚡️ :zap: Improve performance or feature.
 🚧 :construction: Work in progress.
 ✅ :white_check_mark: pass tests
 🗑️ :wastebasket: delete dead code/file
