@@ -535,5 +535,5 @@ error_pageディレクティブはサーバー何でのエラーへの対処を�
 - #でコメントアウトする
 ```
 events {}
-# this is a commant
+# this is a comment
 ```
