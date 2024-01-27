@@ -228,9 +228,12 @@ Context:	main, http, server, location
 ex) ```error_page 500 502 503 504 /50x.html```<br>
 これにより、クライアントのリクエストメソッドがGETメソッドに変更されて、指定されたURLに内部リダイレクトさせる。<br>
 現在のコンテキストにerror_pageディレクティブがあれば、その設定が優先される。現在のコンテキストにerror_pageディレクティブが定義されていない場合に限り、上位コンテキストで定義されものを引き継ぐ。
+uriをrootで設定されたuriにつなげたところにリダイレクトされる。<br>
 
 ```
-Syntax: errror_page code ...~~[=[response]]~~ uri
+Syntax: errror_page code ...[=[response]] -> ✕
+
+Syntax: errror_page code ... uri
 Default: none
 Context: http, server, location
 
