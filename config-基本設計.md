@@ -42,7 +42,7 @@ Context: server
 ```
 
 ### limit_except
-- locationコンテキスト内に複数存在可能
+- locationコンテキスト内に1つだけ存在する
 - 指定されたメソッド以外のすべてのメソッドに対して、allow/denyディレクティブを使って設定を適用
 
 ```
