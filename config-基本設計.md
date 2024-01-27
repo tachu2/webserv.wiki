@@ -173,7 +173,7 @@ Module: ngx_http_autoindex_module
 0に設定するとこれによるチェックは無効になります。<br>
 
 ```
-Syntax: client_max_body_size size[k / K / m / M]; (size >= 0)
+Syntax: client_max_body_size size[k / K / m / M]; (size >= 0)　defaultの単位はbyte
 Default: client_max_body_size 1m;
 Context: http
 
