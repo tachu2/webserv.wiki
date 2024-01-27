@@ -225,10 +225,23 @@ Context:	main, http, server, location
 
 サーバー内で発生したHTTPエラーステータスコードに対して表示されるエラーページやリダイレクト先を指定する。そのため、主にserverブロック内に配置されることが多い。<br>
 主にサーバー内でのエラー（500系のエラーに）対するエラーページを指定するのに使用されることが多い。<br>
-ex) ```error_page 500 502 503 504 /50x.html```<br>
+ex) ```error_page 500 502 503 504 /50x.html;```<br>
 これにより、クライアントのリクエストメソッドがGETメソッドに変更されて、指定されたURLに内部リダイレクトさせる。<br>
 現在のコンテキストにerror_pageディレクティブがあれば、その設定が優先される。現在のコンテキストにerror_pageディレクティブが定義されていない場合に限り、上位コンテキストで定義されものを引き継ぐ。
+
 uriをrootで設定されたuriにつなげたところにリダイレクトされる。<br>
+ex)<br>
+```
+server {
+    error_page 500 502 503 504 /50x.html;
+    root /usr/local/nginx;
+
+    location /50.html {
+        root /usr/local/nginx/html/error_page;
+    }
+}
+```<br>
+上記の場合、/usr/local/nginx/html/error_page/50x.htmlを探しに行きます。/50x.htmlのlocationがない場合は、/usr/local/nginx/50x.htmlを探しに行きます。
 
 ```
 Syntax: errror_page code ...[=[response]] -> ✕
