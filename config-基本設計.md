@@ -46,7 +46,18 @@ Context: server
 - 指定されたメソッド以外のすべてのメソッドに対して、allow/denyディレクティブを使って設定を適用
 
 ```
+Syntax: limit_except method ... { ... }
+Default: —
+Context: location: 
+```
+
+```
 limit_except POST {
+   allow 192.168.1.0/32;
+   deny all;
+}
+
+limit_except GET POST DELETE {
    allow 192.168.1.0/32;
    deny all;
 }
