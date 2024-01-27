@@ -230,7 +230,7 @@ ex) ```error_page 500 502 503 504 /50x.html```<br>
 現在のコンテキストにerror_pageディレクティブがあれば、その設定が優先される。現在のコンテキストにerror_pageディレクティブが定義されていない場合に限り、上位コンテキストで定義されものを引き継ぐ。
 
 ```
-Syntax: errror_page code ...[=[response]]
+Syntax: errror_page code ...~~[=[response]]~~ uri
 Default: none
 Context: http, server, location
 
