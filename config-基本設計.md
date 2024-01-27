@@ -241,7 +241,8 @@ server {
     }
 }
 ```<br>
-上記の場合、/usr/local/nginx/html/error_page/50x.htmlを探しに行きます。/50x.htmlのlocationがない場合は、/usr/local/nginx/50x.htmlを探しに行きます。
+上記の場合、/usr/local/nginx/html/error_page/50x.htmlを探しに行きます。/50x.htmlのlocationがない場合は、/usr/local/nginx/50x.htmlを探しに行きます。<br>
+もし、error_pageで設定されたuriのファイルがない場合や、locationがない場合は、デフォルトのエラーページが表示される。
 
 ```
 Syntax: errror_page code ...[=[response]] -> ✕
