@@ -230,7 +230,7 @@ ex) ```error_page 500 502 503 504 /50x.html;```<br>
 現在のコンテキストにerror_pageディレクティブがあれば、その設定が優先される。現在のコンテキストにerror_pageディレクティブが定義されていない場合に限り、上位コンテキストで定義されものを引き継ぐ。
 
 uriをrootで設定されたuriにつなげたところにリダイレクトされる。<br>
-ex)<br>
+ex)
 ```
 server {
     error_page 500 502 503 504 /50x.html;
@@ -240,9 +240,9 @@ server {
         root /usr/local/nginx/html/error_page;
     }
 }
-```<br>
+```
 上記の場合、/usr/local/nginx/html/error_page/50x.htmlを探しに行きます。/50x.htmlのlocationがない場合は、/usr/local/nginx/50x.htmlを探しに行きます。<br>
-もし、error_pageで設定されたuriのファイルがない場合や、locationがない場合は、デフォルトのエラーページが表示される。
+もし、error_pageで設定されたuriのファイルがない場合や、locationがない場合は、デフォルトのエラーページが表示される。<br>
 
 ```
 Syntax: errror_page code ...[=[response]] -> ✕
