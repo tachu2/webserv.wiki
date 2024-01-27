@@ -247,7 +247,7 @@ server {
 ```
 Syntax: errror_page code ...[=[response]] -> ✕
 
-Syntax: errror_page code ... uri
+Syntax: errror_page code ... uri (300 <= code <= 599)
 Default: none
 Context: http, server, location
 
