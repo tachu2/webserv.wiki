@@ -257,7 +257,14 @@ server {
 
 =responseがある場合。<br>
 そのあとに続くuriはリダイレクト先になり、レスポンスを作り出す際に、Locationヘッダーが生成され、その値がここで指定されたuriになります。<br>
+この時の、uriは相対パスでも許容される。
+```
+error_page 404 =301 /new-path.html;
+```
 ここでuriが指定されなかった場合、=responseはuriとして認識されてしまい、リダイレクトが繰り返し行われた結果、以下のようなページがブラウザに表示される。<br>
+```
+error_page 404 =404;
+```
 
 ![image](https://github.com/YungTatyu/webserv/assets/76233513/919da8dd-620c-4125-93c4-93db1be9d22f)
 
