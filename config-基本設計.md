@@ -256,9 +256,7 @@ server {
 もし、error_pageで設定されたuriのファイルがない場合や、locationがない場合は、デフォルトのエラーページが表示される。<br>
 
 ```
-Syntax: errror_page code ...[=[response]] -> ✕
-
-Syntax: errror_page code ... uri (300 <= code <= 599)
+Syntax: errror_page code ... [=[response]] uri (300 <= code <= 599)
 Default: none
 Context: http, server, location
 
