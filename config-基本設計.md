@@ -255,6 +255,12 @@ server {
 上記の場合、/usr/local/nginx/html/error_page/50x.htmlを探しに行きます。/50x.htmlのlocationがない場合は、/usr/local/nginx/50x.htmlを探しに行きます。<br>
 もし、error_pageで設定されたuriのファイルがない場合や、locationがない場合は、デフォルトのエラーページが表示される。<br>
 
+=responseがある場合。<br>
+そのあとに続くuriはリダイレクト先になり、レスポンスを作り出す際に、Locationヘッダーが生成され、その値がここで指定されたuriになります。<br>
+ここでuriが指定されなかった場合、=responseはuriとして認識されてしまい、リダイレクトが繰り返し行われた結果、以下のようなページがブラウザに表示される。<br>
+
+![image](https://github.com/YungTatyu/webserv/assets/76233513/919da8dd-620c-4125-93c4-93db1be9d22f)
+
 ```
 Syntax: errror_page code ... [=[response]] uri (300 <= code <= 599)
 Default: none
