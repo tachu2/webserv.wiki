@@ -67,6 +67,7 @@ limit_except GET POST DELETE {
 ## directive
 - Contextの中に表記される
 - セミコロン終端
+- 重複不可のdirectiveは同じコンテクスト内での重複不可を意味する
 
 ### access_log
 * 概要
@@ -132,8 +133,7 @@ Syntax: alias path;
 Default: none
 Context: location
 
-重複: yes
-　　　同context内の重複は禁止。
+重複: no
 ```
 
 ### allow
@@ -172,8 +172,7 @@ Default: autoindex off;
 Context: http, server, location
 Module: ngx_http_autoindex_module
 
-重複: yes
-　　　同context内での重複は禁止
+重複: no
 ```
 
 ### client_max_body_size
@@ -188,8 +187,7 @@ Syntax: client_max_body_size size[k / K / m / M]; (size >= 0)　defaultの単�
 Default: client_max_body_size 1m;
 Context: http
 
-重複: yes
-　　　同context内での重複はno
+重複: no
 　　　contextレベルが低い設定が優先される。
 ```
 
@@ -309,8 +307,7 @@ Syntax: keepalive_timeout timeout [header_timeout];
 Default: keepalive_timeout 60s;
 Context: http, server, location
 
-重複: yes
-　　　同context内での重複は禁止
+重複: no
 ```
 
 ### listen
@@ -355,8 +352,7 @@ Syntax: root path
 Default: root html
 Context: http, server, location
 
-重複: yes
-　　　同context内での重複はno
+重複: no
 　　　contextレベルが低い設定が優先される。
 ```
 
@@ -437,8 +433,7 @@ Syntax: try_files file ... uri;
 Default: none
 Context: server, location
 
-重複: yes
-　　　同じcontext内の重複は禁止。
+重複: no
 ```
 
 ### use
@@ -467,8 +462,7 @@ Systax: userid on | off;
 Default: userid off;
 Context: http, server, location
 
-重複: yes
-　　　同じcontext内の重複は禁止。
+重複: no
 ```
 
 ### userid_domain
@@ -480,8 +474,7 @@ Syntax: userid_domain name | none;
 Default: userid_domain none;
 Context: http, server, location
 
-重複: yes
-　　　同じcontext内の重複は禁止。
+重複: no
 ```
 
 ### userid_expires
@@ -493,8 +486,7 @@ Syntax: userid_expires time | off;
 Default: userid_expires off;
 Context: http, server, location
 
-重複: yes
-　　　同じcontext内の重複は禁止。
+重複: no
 ```
 
 ### userid_path
@@ -505,8 +497,7 @@ Syntax: userid_path path;
 Default: userid_path /;
 Context: http, server, location
 
-重複: yes
-　　　同じcontext内の重複は禁止。
+重複: no
 ```
 
 ### userid_service
@@ -518,8 +509,7 @@ Syntax: userid_service number;
 Default: userid_service IP address of the server;
 Context: http, server, location
 
-重複: yes
-　　　同じcontext内の重複は禁止。
+重複: no
 ```
 
 ### worker_connections
