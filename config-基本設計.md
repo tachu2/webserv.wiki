@@ -367,7 +367,7 @@ Context: http, server, location
 ```
 Syntax: send_timeout time;
 Default: send_timeout 60s;
-Context: http
+Context: http, server, location
 
 重複: no
 ```
