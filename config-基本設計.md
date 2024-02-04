@@ -223,6 +223,12 @@ ex)
 2024/01/08 16:04:42 [error]: *3 directory index of "/home/hagewahi/test_nginx/hello/" is forbidden, client: 127.0.0.1, server: , request: "GET /hello/ HTTP/1.1", host: "localhost"
 ```
 
+error_log off;<br>
+にしてもエラーログはoffというファイルを作って書き込もうとする。<br>
+無効にしたいのであれば、<br>
+error_log /dev/null;<br>
+に出力すればよい。<br>
+
 ```
 Syntax:	error_log file;
 Default:	error_log logs/error.log;
