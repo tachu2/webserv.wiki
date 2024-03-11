@@ -437,7 +437,7 @@ location /hello {
 ```
 
 ```
-Syntax: try_files file ... uri;
+Syntax: try_files file ... uri; (!=url)
         try_files file ... =code;
 Default: none
 Context: server, location
