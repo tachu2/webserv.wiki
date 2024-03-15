@@ -249,8 +249,6 @@ ex) ```error_page 500 502 503 504 /50x.html;```<br>
 
 uriをrootで設定されたuriにつなげたところに内部リダイレクトされる。<br>
 ただし、ステータスコードはそのまま<br>
-
-内部リダイレクトできる回数は最大10回。10回を超えたら500エラーを返し、コネクションを閉じる。500エラーを返すのは、nginxで```recursive_error_pages on;```の時と同じ挙動。<br>
 ex)
 ```
 server {
@@ -278,6 +276,10 @@ error_page 404 =404;
 
 ![image](https://github.com/YungTatyu/webserv/assets/76233513/919da8dd-620c-4125-93c4-93db1be9d22f)
 
+
+
+内部リダイレクトできる回数は最大10回。10回を超えたら500エラーを返し、コネクションを閉じる。<br>
+500エラーを返すのは、nginxで```recursive_error_pages on;```の時と同じ挙動。<br>
 ```
 Syntax: errror_page code ... [=[response]] uri (300 <= code <= 599)
 Default: none
