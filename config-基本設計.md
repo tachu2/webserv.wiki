@@ -424,16 +424,16 @@ Context: server, location
 ```
 
 ### use
-使用する接続処理関数を指定する。<br>
-#### 使用可能なmethod
-- select
-- poll
-- epoll
-- kqueue
+- 使用する接続処理関数を指定する
+- 使用可能なmethod
+  - select
+  - poll
+  - epoll
+  - kqueue
 
 ```
 Syntax: use method;
-Default: none （その環境で一番早い関数が使用される。）
+Default: none （webserv実行環境で最適なmethodが使用される。）
 Context: events
 
 重複: no
