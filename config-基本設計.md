@@ -191,25 +191,22 @@ Context: http, server, location, limit_except
 ```
 
 ### error_log
-エラー出力先の指定と、エラーレベルは指定できない。<br>
-エラーレベルは、warn, error, emergがある。<br>
-pathのディレクトリが存在しない場合、エラーを出力して終了: error01<br> ファイルが存在しない場合は作成<br>
-fileのpermissionがない場合（write権限）は、エラーを出力して終了: error02<br>
+- エラー出力先の指定と、エラーレベルは指定できない
+- エラーレベルは以下の三つがある
+  - warn
+  - error
+  - emerg
+- pathのディレクトリが存在しない場合、エラーを出力して終了: error01
+- ファイルが存在しない場合は作成
+- fileのpermissionがない場合（write権限）は、エラーを出力して終了: error02<br>
 
-・ログの書式<br>
-「年/月/日 時/分/秒 [エラーレベル]: *リクエストID message(: コネクションID)」<br>
-リクエストID：リクエストに対する一意のID。これにより特定のリクエストに関するログを追跡できる。<br>
-コネクションID：クローズされたHTTPコネクションの一意のID。<br>
-ex)
+- ログの書式
+  `年/月/日 時/分/秒 [エラーレベル]: *リクエストID message(: コネクションID)`
+  - リクエストID： リクエストに対する一意のID。これにより特定のリクエストに関するログを追跡できる
+  - コネクションID： クローズされたHTTPコネクションの一意のID
 ```
 2024/01/08 16:04:42 [error]: *3 directory index of "/home/hagewahi/test_nginx/hello/" is forbidden, client: 127.0.0.1, server: , request: "GET /hello/ HTTP/1.1", host: "localhost"
 ```
-
-error_log off;<br>
-にしてもエラーログはoffというファイルを作って書き込もうとする。<br>
-無効にしたいのであれば、<br>
-error_log /dev/null;<br>
-に出力すればよい。<br>
 
 ```
 Syntax:	error_log file;
