@@ -163,10 +163,10 @@ Module: ngx_http_autoindex_module
 ```
 
 ### client_max_body_size
-クライアントが送るrequest bodyの最大サイズを設定する。
-これを超えたら、413 Payload Too Large を返す。<br>
-ブラウザーではこのエラーは正しく表示されません。<br>
-0に設定するとこれによるチェックは無効になります。<br>
+- クライアントが送るrequest bodyの最大サイズを設定する
+- これを超えたら、`413 Payload Too Large` を返す
+- ブラウザーではこのエラーは正しく表示されない
+- 0に設定するとこれによるチェックは無効になる
 
 ```
 Syntax: client_max_body_size size[k / K / m / M]; (size >= 0)　defaultの単位はbyte
@@ -174,7 +174,7 @@ Default: client_max_body_size 1m;
 Context: http
 
 重複: no
-　　　contextレベルが低い設定が優先される。
+　　　contextレベルが低い設定が優先される
 ```
 
 ### deny
