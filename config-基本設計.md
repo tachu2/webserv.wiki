@@ -385,12 +385,11 @@ Context: server
 ```
 
 ### try_files
-指定された順番でファイルの存在を確認し、最初に見つかったファイルをリクエスト処理に使用する。
-ファイルへのパスは、rootディレクティブとaliasディレクティブに従って、 fileパラメータから構築される。<br>
-"uri/"のように、uriの最後にスラッシュを指定することで、ディレクトリの存在を確認することができる。<br>
-最後のパラメータには、コードも指定できる。<br>
-ファイルが1つも見つからなかった場合は、コードを指定しなければ、最後のパラメータで指定されたuriへの内部リダイレクトが行われる。<br>
-ex)
+- 指定された順番でファイルの存在を確認し、最初に見つかったファイルをリクエスト処理に使用する
+- ファイルへのパスは、rootディレクティブとaliasディレクティブに従って、fileパラメータから構築される
+- `uri/`のように、uriの最後にスラッシュを指定することで、ディレクトリの存在を確認することができる
+- 最後のパラメータには、コードも指定できる
+- ファイルが1つも見つからなかった場合は、コードを指定しなければ、最後のパラメータで指定されたuriへの内部リダイレクトが行われる
 ```
 root /home/mahayase/www;
 location /hello {
@@ -400,27 +399,19 @@ location /goodnight {
    index goodnight.html;
 }
 
-/helloへのリクエストは、nothing.htmlがなければ、最後のパラメータである/goodnightへ内部リダイレクトされ、location /goodnightで処理される。
-もちろん最後のパラメータをディレクトリでなく、ファイルにすれば、リダイレクトはされずにそれを表示する。
 ```
+/helloへのリクエストは、nothing.htmlがなければ、最後のパラメータである/goodnightへ内部リダイレクトされ、location /goodnightで処理される<br>
+もちろん最後のパラメータをディレクトリでなく、ファイルにすれば、リダイレクトはされずにそれを表示する
+- try_filesでcodeが指定されずに、指定されたファイルやディレクトリが見つからない場合、その状況に即したエラーページが表示される
+  - `404 File not Found`
+  - `500 Internal Server Error`
 
-try_filesでcodeが指定されずに、指定されたファイルやディレクトリが見つからなければ、404 File not Foundや500 Internal Server Errorなどその状況に即したエラーページが表示される。
 ```
 root /home/mahayase/www;
 location /hello {
    try_files nothing.html /nothing;
 }
-/helloへのリクエストは505表示する。
-```
-
-環境変数の利用は禁止。ちなみに$uri=rootディレクトリ+locationディレクトリ
-ex)
-```
-root /home/mahayase/www;
-location /hello {
-   try_files $uri/index.html;
-}
-この時のtry_filesが示すところは、/home/mahayase/www/hello/index.htmlである。
+/helloへのリクエストは505表示する
 ```
 
 ```
