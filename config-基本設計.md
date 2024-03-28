@@ -433,16 +433,16 @@ Context: server, location
 
 ```
 Syntax: use method;
-Default: none （webserv実行環境で最適なmethodが使用される。）
+Default: none （webserv実行環境で最適なmethodが使用される）
 Context: events
 
 重複: no
 ```
 
 ### userid
-クッキーの設定と受信したクッキーのログを有効または無効にします。
-on: バージョン2クッキーの設定と受信クッキーのロギングを有効にします。
-off: クッキーの設定と受け取ったクッキーのロギングを無効にします。
+- クッキーの設定と受信したクッキーのログを有効または無効にする
+- `on`: バージョン2クッキーの設定と受信クッキーのロギングを有効にする
+- `off`: クッキーの設定と受け取ったクッキーのロギングを無効にする
 
 ```
 Systax: userid on | off;
@@ -453,8 +453,8 @@ Context: http, server, location
 ```
 
 ### userid_domain
-クッキーを設定するドメインを定義します。<br>
-none パラメータはクッキーのドメイン設定を無効にします。
+- クッキーを設定するドメインを定義する
+- `none`: パラメータはクッキーのドメイン設定を無効にする
 
 ```
 Syntax: userid_domain name | none;
@@ -465,8 +465,8 @@ Context: http, server, location
 ```
 
 ### userid_expires
-ブラウザがクッキーを保持する時間を設定します。
-パラメータoffを指定すると、ブラウザセッションの終了時にクッキーの有効期限が切れます。
+- ブラウザがクッキーを保持する時間を設定する
+- `off`: ブラウザセッションの終了時にクッキーの有効期限が切れる
 
 ```
 Syntax: userid_expires time | off;
@@ -477,7 +477,7 @@ Context: http, server, location
 ```
 
 ### userid_path
-クッキーが設定されるパスを定義します。
+- クッキーが設定されるパスを定義する
 
 ```
 Syntax: userid_path path;
@@ -488,8 +488,8 @@ Context: http, server, location
 ```
 
 ### userid_service
-識別子が複数サーバ（サービス）から発行される場合、クライアントの識別子が一意であることを保証するために、各サービスに独自の番号を割り当てる必要があります。<br>
-バージョン2のクッキーでは、デフォルト値はサーバのIPアドレスの最後の4オクテットから構成される番号です。
+- 識別子が複数サーバ（サービス）から発行される場合、クライアントの識別子が一意であることを保証するために、各サービスに独自の番号を割り当てる必要がある
+- デフォルト値はサーバのIPアドレスの最後の4オクテットから構成される番号
 
 ```
 Syntax: userid_service number;
@@ -500,9 +500,8 @@ Context: http, server, location
 ```
 
 ### worker_connections
-同時接続数の最大数を設定する。<br>
-これはクライアントコネクション以外のすべてのコネクションも含んでいる。<br>
-0や負数、非数はエラー
+- 同時接続数の最大数を設定する
+- これはクライアントコネクション以外のすべてのコネクションも含んでいる
 
 ```
 Syntax: worker_connections number;
