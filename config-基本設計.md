@@ -149,8 +149,8 @@ Context: http, server, location, limit_except
 ```
 
 ### autoindex
-indexディレクティブがインデックスファイルを表示できない場合、rootにあるディレクトリのリストを表示する。<br>
-スラッシュ文字 (' /') で終わるリクエストを処理し、ディレクトリのリストを作成します。<br>
+- indexディレクティブがインデックスファイルを表示できない場合、rootにあるディレクトリのリストを表示する
+- スラッシュ文字 (' /') で終わるリクエストを処理し、ディレクトリのリストを作成する
 ![image](https://github.com/YungTatyu/webserv/assets/76233513/1c0d309f-45b7-454b-9760-f0a42c9a87f8)
 
 ```
