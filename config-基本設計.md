@@ -178,10 +178,10 @@ Context: http
 ```
 
 ### deny
-指定したリクエストの送信元アドレスまたはネットワークからの接続を拒否する。
-denyされているクライアントからの接続は403 forbidden。<br>
-CIDRはsubnet maskの値を/を挟んで表します。<br>
-allはどのIPアドレスからのアクセスも許可します。<br>
+- 指定したリクエストの送信元アドレスまたはネットワークからの接続を拒否する
+- denyされているクライアントからの接続は`403 forbidden`
+- CIDRはsubnet maskの値を/を挟んで表す
+- allはどのIPアドレスからのアクセスも許可する
 ```
 Syntax: deny address | CIDR | all;
 Default: none
