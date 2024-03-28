@@ -93,9 +93,8 @@ Context: http, server, location
 ```
 
 ### alias
-locationで指定されたpathを置換する。
+- locationで指定されたpathを置換する
 
-ex)
 ```
 server {
    root /home/ayase-mstk/nginx;
