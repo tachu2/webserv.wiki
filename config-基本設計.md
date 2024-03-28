@@ -531,17 +531,17 @@ Context: http
   - size >= 0
   - default unit: bytes
   - 指定可能な単位
-    - kilobytes: "k" or "K"
-    - megabytes: "m" or "M"
+    - kilobytes: `k` or `K`
+    - megabytes: `m` or `M`
 
 - time
   - time >= 0
   - default unit: seconds
   - 指定可能な単位
-    - milliseconds: "ms"
-    - seconds: "s"
-    - hours: "h"
-    - days: "d"
+    - milliseconds: `ms`
+    - seconds: `s`
+    - hours: `h`
+    - days: `d`
 
 - code
   - range: 100 ~ 599
