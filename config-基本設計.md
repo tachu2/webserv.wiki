@@ -53,7 +53,7 @@ limit_except GET POST DELETE {
    deny all;
 }
 ```
-この設定は192.168.1.0/32からの接続以外において、POSTメソッド以外のリクエストを禁止することになる。
+この設定は192.168.1.0/32からの接続以外において、POSTメソッド以外のリクエストを禁止することになる
 
 ## directive
 - Contextの中に表記される
@@ -82,17 +82,13 @@ http://example.com:80/java/にアクセスされ、~/logs/java.logに書き込�
 
 127.0.0.1 - - [26/Dec/2023:19:56:40 +0900] "GET /hello/ HTTP/1.1" 200 274 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 ```
-
-access_log off;<br>
-は特定のURLへのアクセスをログに残したくない時などに使う。<br>
-
 ```
 Syntax: access_log path; | access_log off;
 Default: access_log logs/access.log combined;
 Context: http, server, location
 
 重複: yes
-　　　context間で重複する場合、より低いレベルのcontextがaccess_logの対象となる。
+　　　context間で重複する場合、より低いレベルのcontextがaccess_logの対象となる
 　　　同じcontextレベルで複数ある場合、それら全てにログが書き込まれる
 ```
 
