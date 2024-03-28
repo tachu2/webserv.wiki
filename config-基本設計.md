@@ -8,8 +8,7 @@
 
 ### events
 - main contextに１つだけ存在する
-- 必ず必要で、存在しない場合は、parse error
-- http contextがないと、接続はできない（本家nginxではmaster processとworker processはひとつずつ起動している。）
+- configに必ず必要
 
 ### http
 - main contextに1つだけ存在する
