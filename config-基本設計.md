@@ -19,14 +19,6 @@
 - http contextに複数存在可能
 - 1つでも存在すれば、localhost:80/　に接続でき、デフォルトページが出力される
 
-それぞれのserver contextは1つの仮想サーバーの設定を行います。<br>
-IP ベース (IP アドレスに基づく) 仮想サーバーと名前ベース (「ホスト」リクエスト ヘッダー フィールドに基づく) 仮想サーバーの間には明確な区別はありません。代わりに、listenディレクティブはサーバーへの接続を受け入れる必要があるすべてのアドレスとポートを記述し、server_nameディレクティブはすべてのサーバー名をリストします。<br>
-どのサーバーがリクエストを処理するかは以下を参照。<br>
-https://nginx.org/en/docs/http/request_processing.html<br>
-全く同じserverコンテキストを書くと、<br>
-`nginx: [warn] conflicting server name "" on 0.0.0.0:8080, ignored`
-というエラーを吐く。<br>
-
 ### location
 - リクエストURIに応じて設定を行う
 - locationのネストも本プログラムでは扱わない
@@ -70,9 +62,8 @@ limit_except GET POST DELETE {
 - 重複不可のdirectiveは同じコンテクスト内での重複不可を意味する
 
 ### access_log
-* 概要
-リクエストログを出力する。
-処理が終了するlocation contextで書き込まれる。例えば、リダイレクトで処理される場所が変わった場合、元の場所でなく、移動先でログが書き込まれる。
+- リクエストログを出力する
+- 処理が終了するlocation contextで書き込まれる<br>例えば、リダイレクトで処理される場所が変わった場合、元の場所でなく、移動先でログが書き込まれる
 ```
 access_log /home/mahayase/www/logs/access.log;
 server {
@@ -107,7 +98,6 @@ Context: http, server, location
 ```
 
 ### alias
-* 概要
 locationで指定されたpathを置換する。
 
 ex)
@@ -164,7 +154,6 @@ Context: http, server, location, limit_except
 ```
 
 ### autoindex
-* 概要
 indexディレクティブがインデックスファイルを表示できない場合、rootにあるディレクトリのリストを表示する。<br>
 スラッシュ文字 (' /') で終わるリクエストを処理し、ディレクトリのリストを作成します。<br>
 ![image](https://github.com/YungTatyu/webserv/assets/76233513/1c0d309f-45b7-454b-9760-f0a42c9a87f8)
@@ -179,7 +168,6 @@ Module: ngx_http_autoindex_module
 ```
 
 ### client_max_body_size
-* 概要
 クライアントが送るrequest bodyの最大サイズを設定する。
 これを超えたら、413 Payload Too Large を返す。<br>
 ブラウザーではこのエラーは正しく表示されません。<br>
@@ -208,7 +196,6 @@ Context: http, server, location, limit_except
 ```
 
 ### error_log
-・概要<br>
 エラー出力先の指定と、エラーレベルは指定できない。<br>
 エラーレベルは、warn, error, emergがある。<br>
 pathのディレクトリが存在しない場合、エラーを出力して終了: error01<br> ファイルが存在しない場合は作成<br>
@@ -291,7 +278,6 @@ Context: http, server, location
 ```
 
 ### index
-* 概要
 インデックスとして使用するファイルを定義する。<br>
 順番にファイルを見ていって、見つかったら検索終了し、それを返す。<br>
 ファイル名には変数を含めることができない。ファイルは順番にチェックされる。<br>
@@ -341,7 +327,6 @@ Context: server
 ```
 
 ### return
-* 概要
 特定の条件に基づいて直ちにリクエストを終了し、クライアントに指定されたステータスコードとメッセージを返します。<br>
 リクエストを処理する場所であるlocationに直接書かれることが多いので、locationコンテキスト内だけでよいと思う。<br>
 301, 302, 303, 307, 308のコードはリダイレクト先が必要な場合は、リダイレクト先のURLを追記する必要がある。<br>
@@ -359,7 +344,6 @@ Context:　location
 ```
 
 ### root
-* 概要
 リクエストのルートディレクトリを設定します。
 locationコンテキストでファイルへのパスを指定するときは、rootディレクティブの値にURIを追加するだけで構築されます。また、URIを変更する必要がある場合は、aliasディレクティブを使用する必要があります。
 
@@ -385,7 +369,6 @@ Context: http, server, location
 ```
 
 ### server_name
-* 概要
 特定のサーバーブロック（server ブロック）に対するホスト名の指定に使用されます。これにより、同じNginxサーバー上で異なるドメイン名やホスト名に対する異なる設定を行うことができます。<br>
 ホストネームとは、ネットワーク上のデバイスやサービスを一意に識別するための人が理解できる名前です。通常、ホスト名はドメイン名（例: www.example.com）や単一のワード（例: my-computer）などが使用されます。ホスト名は、IPアドレスと関連付けられ、DNS（Domain Name System）を使用して解決されます。<br>
 例えば、ウェブサイトへのアクセス時には、ブラウザがホスト名をDNSサーバーに問い合わせて対応するIPアドレスを取得し、そのIPアドレスを用いて通信が行われます。<br>
@@ -529,7 +512,6 @@ Context: http, server, location
 ```
 
 ### worker_connections
-* 概要
 同時接続数の最大数を設定する。<br>
 これはクライアントコネクション以外のすべてのコネクションも含んでいる。<br>
 0や負数、非数はエラー
