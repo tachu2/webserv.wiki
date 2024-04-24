@@ -45,12 +45,12 @@ void print()
 class Server
 class SubServer
 struct Token
-typedef hash_map<UrlTableProperties *, std::string> PropertiesMap;
 ```
 2. 変数名(関数の引数も含む)や、データメンバ名には、snake_case(小文字始まり、単語間はアンダースコア)を使う
 ```
 std::string table_name;
 int token_num;
+typedef hash_map<UrlTableProperties *, std::string> PropertiesMap;
 ```
 3. 定数は頭に「k」を付けて、大文字小文字を織り交ぜて宣言する
 ```
