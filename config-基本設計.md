@@ -81,8 +81,9 @@ server {
 http://example.com:80/java/にアクセスされ、~/logs/java.logに書き込まれる。
 ```
 - ログフォーマット
-ip_address - - [day/Month/Year:hour:minutes:seconds GMT] "request_method request_uri HTTP_version" status_code response_size "User-Agent"
 ```
+ip_address - - [day/Month/Year:hour:minutes:seconds GMT] "request_method request_uri HTTP_version" status_code response_size "User-Agent"
+
 ex)
 127.0.0.1 - - [26/Dec/2023:19:56:40 GMT] "GET /hello/ HTTP/1.1" 200 274 "Mozilla/5.0"
 ```
