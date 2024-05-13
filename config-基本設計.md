@@ -35,6 +35,7 @@ Context: server
 ### limit_except
 - locationコンテキスト内に1つだけ存在する
 - 指定されたメソッド以外のすべてのメソッドに対して、allow/denyディレクティブを使って設定を適用
+- 当てはまったら405を返す
 
 ```
 Syntax: limit_except method ... { ... }
