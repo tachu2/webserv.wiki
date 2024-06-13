@@ -181,7 +181,6 @@ Default: client_max_body_size 1m;
 Context: http
 
 重複: no
-　　　contextレベルが低い設定が優先される
 ```
 
 ### deny
