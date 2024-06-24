@@ -142,10 +142,10 @@ const std::string& getName const
 6. structはデータを運ぶためのオブジェクトにのみ使用（メンバ関数なし）
 
 ## その他
-1. 関数の引数はconstの参照にする、必要な場合のみそれ以外で対応する
+1. 関数の引数がオブジェクトの場合、constの参照にする、コピーの場合は、constつけない
 ```
 void print(const std::vector<int>& nums);
-void print(const std::string& str);
+void print(const std::string& str, int fd);
 ```
 2. constを前置する
 ```
