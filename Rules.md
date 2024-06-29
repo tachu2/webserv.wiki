@@ -152,7 +152,7 @@ void print(const std::string& str, int fd);
 const int* foo;
 const char* = "test";
 const *A clone(const std::string& str) const;
-const static int kMinNum = 0;
+static const int kMinNum = 0;
 
 int const *foo // NG
 ```
