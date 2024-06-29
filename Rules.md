@@ -19,8 +19,8 @@ issue6-rule_making-branch_name
 ```
 
 ```
-git commit -m ":bug:"
-git commit -m ":construction:"
+git commit -m ":bug:fix: message"
+git commit -m ":construction:wip: message"
 ```
 
 ***
