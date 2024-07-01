@@ -64,6 +64,10 @@ limit_except GET POST DELETE {
 ### access_log
 - リクエストログを出力する
 - offだった場合、そのコンテキストのアクセスログは無効。
+- pathのディレクトリが存在しない場合、エラーを出力して終了: error01
+- fileのpermissionがない場合（write権限）は、エラーを出力して終了: error02
+- ファイルが存在しない場合は作成
+- 同じパスが複数設定されていたら、その分書き込む。
 - 処理が終了するlocation contextで書き込まれる<br>例えば、リダイレクトで処理される場所が変わった場合、元の場所でなく、移動先でログが書き込まれる
 ```
 access_log /home/mahayase/www/logs/access.log;
