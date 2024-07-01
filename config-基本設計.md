@@ -63,6 +63,7 @@ limit_except GET POST DELETE {
 
 ### access_log
 - リクエストログを出力する
+- offだった場合、そのコンテキストのアクセスログは無効。
 - 処理が終了するlocation contextで書き込まれる<br>例えば、リダイレクトで処理される場所が変わった場合、元の場所でなく、移動先でログが書き込まれる
 ```
 access_log /home/mahayase/www/logs/access.log;
