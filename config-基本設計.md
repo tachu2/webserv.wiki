@@ -203,8 +203,9 @@ Context: http, server, location, limit_except
   - error
   - emerg
 - pathのディレクトリが存在しない場合、エラーを出力して終了: error01
-- ファイルが存在しない場合は作成
 - fileのpermissionがない場合（write権限）は、エラーを出力して終了: error02
+- ファイルが存在しない場合は作成
+- 同じパスが複数設定されていたら、その分書き込む。
 
 - ログの書式
   `年/月/日 時/分/秒 [エラーレベル]: *リクエストID message(: コネクションID)`
