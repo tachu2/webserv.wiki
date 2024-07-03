@@ -375,6 +375,19 @@ Context: http, server, location
 重複: no
 ```
 
+### receive_timeout
+- クライアントへの応答受信のタイムアウトを設定する
+- タイムアウトは、連続する2つの読み込み操作の間にのみ設定される
+- この時間内にクライアントからリクエストが送信されない場合、接続は閉じる
+
+```
+Syntax: receive_timeout time;
+Default: receive_timeout 60s;
+Context: http, server, location
+
+重複: no
+```
+
 ### server_name
 - 特定のサーバーブロック（server ブロック）に対するホスト名の指定に使用される
 - これにより、同じサーバー上で異なるドメイン名やホスト名に対する異なる設定を行うことができる
