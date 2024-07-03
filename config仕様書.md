@@ -263,11 +263,10 @@ server {
 ```
 error_page 404 =301 /new-path.html;
 ```
-ここでuriが指定されなかった場合、=responseはuriとして認識されてしまい、リダイレクトが繰り返し行われた結果、以下のようなページがブラウザに表示される
+ここでuriが指定されなかった場合、=responseはuriとして認識されてしまい、リダイレクトが繰り返し行われてしまう
 ```
 error_page 404 =404;
 ```
-![image](https://github.com/YungTatyu/webserv/assets/76233513/919da8dd-620c-4125-93c4-93db1be9d22f)
 
 - 内部リダイレクトできる回数は最大10回。10回を超えたら500エラーを返し、コネクションを閉じる
 
