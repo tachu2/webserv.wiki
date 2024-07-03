@@ -203,9 +203,15 @@ Context: http, server, location, limit_except
 ### error_log
 - エラー出力先の指定と、エラーレベルは指定できない
 - エラーレベルは以下の三つがある
+  - debug
+  - info
+  - notice
   - warn
   - error
-  - emerg
+  - crit
+  - alert
+  - emerg 
+
 - pathのディレクトリが存在しない場合、エラーを出力して終了: error01
 - fileのpermissionがない場合（write権限）は、エラーを出力して終了: error02
 - ファイルが存在しない場合は作成
@@ -220,8 +226,8 @@ Context: http, server, location, limit_except
 ```
 
 ```
-Syntax:	error_log file;
-Default:	error_log logs/error.log;
+Syntax:	error_log file [level];
+Default:	error_log logs/error.log error;
 Context:	main, http, server, location
 
 重複: yes
