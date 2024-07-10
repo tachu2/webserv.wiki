@@ -1,26 +1,26 @@
 ## Context
-- confファイルが空の場合、存在するのはmainコンテキストのみ
-- main context以外のコンテキストは"{}"で囲まれる
-- 以下context levelの高い順（eventsとhttpは同レベル）
+- If the conf file is empty, only the main context exists.
+- Contexts other than the main context are enclosed in "{}".
+- The following are listed in order of context level, from highest to lowest (events and http are on the same level).
 
 ### main
-- 1つしか存在しえない
+- Only one can exist.
 
 ### events
-- main contextに１つだけ存在する
-- configに必ず必要
+- Only one can exist in the main context.
+- Required in the config.
 
 ### http
-- main contextに1つだけ存在する
-- events contextとhttp contextがあるだけでも、どこにも接続できない
+- Only one can exist in the main context.
+- Even if the events context and http context exist, they cannot connect anywhere by themselves.
 
 ### server
-- http contextに複数存在可能
-- 1つでも存在すれば、localhost:80/　に接続でき、デフォルトページが出力される
+- Multiple can exist in the http context.
+- If at least one exists, connecting to localhost:80/ will display the default page.
 
 ### location
-- リクエストURIに応じて設定を行う
-- locationのネストも本プログラムでは扱わない
+- Configured based on the request URI.
+- Nested locations are not handled by this program.
 
 **URIマッチングの流れ**
 1. root-directiveを参照し、uriを生成する
@@ -33,9 +33,9 @@ Context: server
 ```
 
 ### limit_except
-- locationコンテキスト内に1つだけ存在する
-- 指定されたメソッド以外のすべてのメソッドに対して、allow/denyディレクティブを使って設定を適用
-- 当てはまったら405を返す
+- Only one can exist within a location context.
+- Use the allow/deny directives to apply settings to all methods except those specified.
+- Returns 405 if matched.
 
 ```
 Syntax: limit_except method ... { ... }
@@ -54,7 +54,7 @@ limit_except GET POST DELETE {
    deny all;
 }
 ```
-この設定は192.168.1.0/32からの接続以外において、POSTメソッド以外のリクエストを禁止することになる
+This configuration prohibits any request methods other than POST from sources outside 192.168.1.0/32.
 
 ## directive
 - Contextの中に表記される
