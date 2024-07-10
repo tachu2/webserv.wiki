@@ -60,6 +60,9 @@ This configuration prohibits any request methods other than POST from sources ou
 - Contextの中に表記される
 - セミコロン終端
 - 重複不可のdirectiveは同じコンテクスト内での重複不可を意味する
+- Listed within a context.
+- Terminated with a semicolon.
+- Directives that cannot be duplicated mean they cannot be duplicated within the same context.
 
 ### access_log
 - リクエストログを出力する
@@ -69,6 +72,14 @@ This configuration prohibits any request methods other than POST from sources ou
 - ファイルが存在しない場合は作成
 - 同じパスが複数設定されていたら、その分書き込む。
 - 処理が終了するlocation contextで書き込まれる<br>例えば、リダイレクトで処理される場所が変わった場合、元の場所でなく、移動先でログが書き込まれる
+- Outputs request logs.
+- If off, access logs for that context are disabled.
+- If the directory in the path does not exist, it outputs an error and terminates: error01.
+- If the file lacks write permissions, it outputs an error and terminates: error02.
+- Creates the file if it does not exist.
+- If the same path is set multiple times, it writes logs that many times.
+- Writes logs in the location context where processing ends. For example, if the processing location changes due to a redirect, logs are written at the destination location.
+
 ```
 access_log /home/mahayase/www/logs/access.log;
 server {
@@ -85,8 +96,10 @@ server {
         }
 }
 http://example.com:80/java/にアクセスされ、~/logs/java.logに書き込まれる。
+Accessing [http://example.com:80/java/](http://example.com/java/) writes to ~/logs/java.log.
 ```
 - ログフォーマット
+- Log format
 ```
 ip_address - - [day/Month/Year:hour:minutes:seconds GMT] "request_method request_uri HTTP_version" status_code response_size "User-Agent"
 
@@ -102,10 +115,14 @@ Context: http, server, location
 重複: yes
 　　　context間で重複する場合、より低いレベルのcontextがaccess_logの対象となる
 　　　同じcontextレベルで複数ある場合、それら全てにログが書き込まれる
+Duplicate: yes
+      If duplicated between contexts, the lower-level context is the target for access_log.
+      If duplicated within the same context level, it writes logs to all of them.
 ```
 
 ### alias
-- locationで指定されたpathを置換する
+- rootとlocationで指定されたpathを置換する
+- Replaces the path specified in location and root directive.
 
 ```
 server {
@@ -115,7 +132,7 @@ server {
       alias /home/ayase-mstk/data/;
       index hello.html;
    }
-} // /home/ayase-mstk/data/hello.html を開こうとする。
+} // Tries to open /home/ayase-mstk/data/hello.html.
 
 server {
    root /home/ayase-mstk/nginx;
@@ -124,7 +141,7 @@ server {
       root /home/ayase-mstk/data/;
       index hello.html;
    }
-} // /home/ayase-mstk/data/image/hello.html を開こうとする。
+} // Tries to open /home/ayase-mstk/data/image/hello.html
 ```
 
 ```
@@ -133,12 +150,16 @@ Default: none
 Context: location
 
 重複: no
+Duplicate: no
 ```
 
 ### allow
 - 指定したリクエストの送信元アドレスを許可する
 - CIDRはsubnet maskの値を`/`を挟んで表す
 - allはどのIPアドレスからのアクセスも許可する
+- Allows requests from specified source addresses.
+- CIDR represents the subnet mask value with a `/`.
+- `all` allows access from any IP address.
 
 ```
 location / {
@@ -151,6 +172,8 @@ location / {
 ```
 適用されるルールが見つかるまで順番に適用される<br>
 この例では、アドレス 192.168.1.1 を除く IPv4 ネットワーク 10.1.1.0/16 と 192.168.1.0/24、および IPv6 ネットワーク 2001:0db8::/32 に対してのみアクセスが許可される
+Applies rules in order until a match is found.<br>
+In this example, only access to the IPv4 networks 10.1.1.0/16 and 192.168.1.0/24, and the IPv6 network 2001:0db8::/32, excluding address 192.168.1.1, is allowed.
 
 ```
 Syntax: allow address | CIDR | all;
@@ -158,11 +181,15 @@ Default: none
 Context: http, server, location, limit_except
 
 重複: yes
+Duplicate: yes
 ```
 
 ### autoindex
 - indexディレクティブがインデックスファイルを表示できない場合、rootにあるディレクトリのリストを表示する
 - スラッシュ文字 (' /') で終わるリクエストを処理し、ディレクトリのリストを作成する
+- Displays a list of directories in root if the index directive cannot display an index file.
+- Handles requests ending with a slash ('/') and creates a directory listing.
+
 
 ```
 Syntax: autoindex on | off;
@@ -171,6 +198,7 @@ Context: http, server, location
 Module: ngx_http_autoindex_module
 
 重複: no
+Duplicate: no
 ```
 
 ### client_max_body_size
