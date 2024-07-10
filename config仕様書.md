@@ -206,13 +206,18 @@ Duplicate: no
 - これを超えたら、`413 Payload Too Large` を返す
 - ブラウザーではこのエラーは正しく表示されない
 - 0に設定するとこれによるチェックは無効になる
+- Sets the maximum size of the request body sent by the client.
+- Returns `413 Payload Too Large` if exceeded.
+- Browsers do not display this error correctly.
+- Setting to 0 disables this check.
 
 ```
-Syntax: client_max_body_size size[k / K / m / M]; (size >= 0)　defaultの単位はbyte
+Syntax: client_max_body_size size[k / K / m / M]; (size >= 0)　default unit is mega byte
 Default: client_max_body_size 1m;
 Context: http
 
 重複: no
+Duplicate: no
 ```
 
 ### deny
@@ -220,17 +225,25 @@ Context: http
 - denyされているクライアントからの接続は`403 forbidden`
 - CIDRはsubnet maskの値を/を挟んで表す
 - allはどのIPアドレスからのアクセスも許可する
+- Denies connections from specified source addresses or networks.
+- Returns `403 forbidden` for denied clients.
+- CIDR represents the subnet mask value with a `/`.
+- `all` denies access from any IP address.
+
 ```
 Syntax: deny address | CIDR | all;
 Default: none
 Context: http, server, location, limit_except
 
 重複:　yes
+Duplicate: yes
 ```
 
 ### error_log
-- エラー出力先の指定と、エラーレベルは指定できない
+- エラー出力先とエラーレベルが指定できる
 - エラーレベルは以下の三つがある
+- Specifies the error output destination and the error level.
+- Error levels are:
   - debug
   - info
   - notice
@@ -244,11 +257,16 @@ Context: http, server, location, limit_except
 - fileのpermissionがない場合（write権限）は、エラーを出力して終了: error02
 - ファイルが存在しない場合は作成
 - 同じパスが複数設定されていたら、その分書き込む。
+- Outputs an error and terminates if the directory in the path does not exist: error01.
+- Outputs an error and terminates if the file lacks write permissions: error02.
+- Creates the file if it does not exist.
+- If the same path is set multiple times, it writes errors that many times.
 
 - ログの書式
-  `年/月/日 時/分/秒 [エラーレベル]: *リクエストID message(: コネクションID)`
-  - リクエストID： リクエストに対する一意のID。これにより特定のリクエストに関するログを追跡できる
-  - コネクションID： クローズされたHTTPコネクションの一意のID
+  `年/月/日 時/分/秒 [エラーレベル]:  message`
+- Log format:
+  `Year/Month/Day Hour/Minute/Second [Error level]: message`
+
 ```
 2024/01/08 16:04:42 [error]: *3 directory index of "/home/hagewahi/test_nginx/hello/" is forbidden, client: 127.0.0.1, server: , request: "GET /hello/ HTTP/1.1", host: "localhost"
 ```
