@@ -69,7 +69,7 @@ limit_except GET POST DELETE {
    deny all;
 }
 ```
-この設定は192.168.1.0/32からの接続以外において、POSTメソッド以外のリクエストを禁止することになる
+この設定は192.168.1.0/32からの接続以外において、POSTメソッド以外のリクエストを禁止することになる<br>
 This configuration prohibits any request methods other than POST from sources outside 192.168.1.0/32.
 
 ## directive
@@ -111,7 +111,7 @@ server {
                 return 301 /hello;
         }
 }
-http://example.com:80/java/にアクセスされ、~/logs/java.logに書き込まれる。
+http://example.com:80/java/にアクセスされ、~/logs/java.logに書き込まれる。<br>
 Accessing [http://example.com:80/java/](http://example.com/java/) writes to ~/logs/java.log.
 ```
 - ログフォーマット
@@ -187,7 +187,7 @@ location / {
 }
 ```
 適用されるルールが見つかるまで順番に適用される<br>
-この例では、アドレス 192.168.1.1 を除く IPv4 ネットワーク 10.1.1.0/16 と 192.168.1.0/24、および IPv6 ネットワーク 2001:0db8::/32 に対してのみアクセスが許可される
+この例では、アドレス 192.168.1.1 を除く IPv4 ネットワーク 10.1.1.0/16 と 192.168.1.0/24、および IPv6 ネットワーク 2001:0db8::/32 に対してのみアクセスが許可される<br>
 Applies rules in order until a match is found.<br>
 In this example, only access to the IPv4 networks 10.1.1.0/16 and 192.168.1.0/24, and the IPv6 network 2001:0db8::/32, excluding address 192.168.1.1, is allowed.
 
@@ -352,9 +352,9 @@ error_page 404 =301 /new-path.html;
 ```
 error_page 404 =404;
 ```
-ここでuriが指定されなかった場合、=responseはuriとして認識されてしまい、リダイレクトが繰り返し行われてしまう。
-上記の例で404が起こると、無限リダイレクトが発生しする。
-If uri is not specified here, =response will be recognized as uri and the redirect will be repeated.
+ここでuriが指定されなかった場合、=responseはuriとして認識されてしまい、リダイレクトが繰り返し行われてしまう。<br>
+上記の例で404が起こると、無限リダイレクトが発生しする。<br>
+If uri is not specified here, =response will be recognized as uri and the redirect will be repeated.<br>
 If a 404 occurs in the above example, infinite redirects will occur.
 
 - 内部リダイレクトできる回数は最大10回。10回を超えたら500エラーを返し、コネクションを閉じる
