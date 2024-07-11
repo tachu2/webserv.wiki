@@ -2,7 +2,6 @@
 - confファイルが空の場合、存在するのはmainコンテキストのみ
 - main context以外のコンテキストは"{}"で囲まれる
 - 以下context levelの高い順（eventsとhttpは同レベル）
-----------------------------------------------------------------
 - If the conf file is empty, only the main context exists.
 - Contexts other than the main context are enclosed in "{}".
 - The following are listed in order of context level, from highest to lowest (events and http are on the same level).
