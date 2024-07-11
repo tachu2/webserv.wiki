@@ -516,18 +516,18 @@ Duplicate no
 ```
 
 ### server_name
-- 特定のサーバーブロック（server ブロック）に対するホスト名の指定に使用される
+- 特定のサーバーブロック（server context）に対するホスト名の指定に使用される
 - これにより、同じサーバー上で異なるドメイン名やホスト名に対する異なる設定を行うことができる
-- ホストネームとは、ネットワーク上のデバイスやサービスを一意に識別するための人が理解できる名前
-  - 主なホスト名の例
-    - ドメイン名（例: www.example.com）
-    - 単一のワード（例: my-computer）
-- ホスト名は、IPアドレスと関連付けられ、DNS（Domain Name System）を使用して解決される
-- 異なるブロックで同じserver_nameを指定することはできる
-- その場合、listenディレクティブで指定されたポートを見て適切なserverブロックが選択される
-- portも同じ場合、locationディレクティブを見て、そのURIで適切なserverブロックが選択される
+- 異なるブロックで同じserver_nameを指定することができる。その場合、listenディレクティブで指定されたポートを見て適切なserverブロックが選択される
+- ip adressやportも同じ場合、デフォルトサーバーとして指定されたサーバーが使用される。
 - 1つのサーバーブロックに対して複数回設定可能
 - 一度に複数のホスト名を設定することもできる
+- Used to specify hostnames for a specific server context
+- This allows different settings for different domain names and hostnames on the same server
+- It is possible to specify the same server_name in different server context, in which case the appropriate server block is selected by looking at the port specified in the listen directive.
+- If ip address and port are also the same, the server specified as the default server is used.
+- server_nane directive can be configured multiple times.
+- Multiple hostnames can be set at once
 
 ```
 Syntax: server name ...;
@@ -535,14 +535,21 @@ Default: server_name "";
 Context: server
 
 重複: yes
+Duplicate: yes
 ```
 
 ### try_files
 - 指定された順番でファイルの存在を確認し、最初に見つかったファイルをリクエスト処理に使用する
 - ファイルへのパスは、rootディレクティブとaliasディレクティブに従って、fileパラメータから構築される
-- `uri/`のように、uriの最後にスラッシュを指定することで、ディレクトリの存在を確認することができる
+- locationのuriは無視される。
 - 最後のパラメータには、コードも指定できる
 - ファイルが1つも見つからなかった場合は、コードを指定しなければ、最後のパラメータで指定されたuriへの内部リダイレクトが行われる
+- Checks for the existence of files in the specified order and uses the first file found to process the request
+- The path to the file is constructed from the file parameter according to the root and alias directives.
+- The location uri is ignored.
+- The last parameter can also be a code.
+- If no files are found, an internal redirect to the uri specified in the last parameter is performed if no code is specified.
+
 ```
 root /home/mahayase/www;
 location /hello {
