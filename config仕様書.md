@@ -541,12 +541,12 @@ Duplicate: yes
 ### try_files
 - 指定された順番でファイルの存在を確認し、最初に見つかったファイルをリクエスト処理に使用する
 - ファイルへのパスは、rootディレクティブとaliasディレクティブに従って、fileパラメータから構築される
-- locationのuriは無視される。
+- locationのuriは検索時のパスに含まれない。
 - 最後のパラメータには、コードも指定できる
 - ファイルが1つも見つからなかった場合は、コードを指定しなければ、最後のパラメータで指定されたuriへの内部リダイレクトが行われる
 - Checks for the existence of files in the specified order and uses the first file found to process the request
 - The path to the file is constructed from the file parameter according to the root and alias directives.
-- The location uri is ignored.
+- The uri in location is not included in the search path.
 - The last parameter can also be a code.
 - If no files are found, an internal redirect to the uri specified in the last parameter is performed if no code is specified.
 
@@ -562,30 +562,31 @@ location /goodnight {
 ```
 /helloへのリクエストは、nothing.htmlがなければ、最後のパラメータである/goodnightへ内部リダイレクトされ、location /goodnightで処理される<br>
 もちろん最後のパラメータをディレクトリでなく、ファイルにすれば、リダイレクトはされずにそれを表示する
+A request for /hello will be internally redirected to /goodnight, the last parameter, if there is no nothing.html, and processed at location /goodnight<br>.
+Of course, if the last parameter is a file instead of a directory, no redirect is made and it is displayed.
+
 - try_filesでcodeが指定されずに、指定されたファイルやディレクトリが見つからない場合、その状況に即したエラーページが表示される
   - `404 File not Found`
   - `500 Internal Server Error`
+- If no code is specified in try_files and the specified file or directory is not found, an error page will be displayed for that situation.
+  - `404 File not Found`
+  - `500 Internal Server Error`.
 
 ```
-root /home/mahayase/www;
-location /hello {
-   try_files nothing.html /nothing;
-}
-/helloへのリクエストは505表示する
-```
-
-```
-Syntax: try_files file ... uri; // (!=url) 内部リダイレクト
+Syntax: try_files file ... uri; // (!=url) internal redirect
         try_files file ... =code;
 Default: none
 Context: server, location
 
 重複: no
+Duplicate: no
 ```
 
 ### use
-- 使用する接続処理関数を指定する
-- 使用可能なmethod
+- 使用するpolling関数を指定する
+- Specify the polling function to be used
+
+- Available methods
   - select
   - poll
   - epoll
@@ -593,16 +594,23 @@ Context: server, location
 
 ```
 Syntax: use method;
-Default: none （webserv実行環境で最適なmethodが使用される）
+Default: none （webserv実行環境で最適なmethodが使用される）(The optimal method is used in the webserv execution environment.)
 Context: events
 
 重複: no
+Duplicate: no
 ```
+
+以下のuserid~ directiveは未実装
+The following userid~ directive is not implemented
 
 ### userid
 - クッキーの設定と受信したクッキーのログを有効または無効にする
 - `on`: バージョン2クッキーの設定と受信クッキーのロギングを有効にする
 - `off`: クッキーの設定と受け取ったクッキーのロギングを無効にする
+- Enable or disable cookie settings and logging of received cookies
+- `on`: Enable version 2 cookie setting and logging of received cookies
+- `off`: Disable cookie setting and logging of received cookies
 
 ```
 Systax: userid on | off;
@@ -610,11 +618,14 @@ Default: userid off;
 Context: http, server, location
 
 重複: no
+Duplicate: no
 ```
 
 ### userid_domain
 - クッキーを設定するドメインを定義する
 - `none`: パラメータはクッキーのドメイン設定を無効にする
+- Defines the domain to set the cookie for.
+- `none`: parameter disables setting the domain for cookies
 
 ```
 Syntax: userid_domain name | none;
@@ -622,11 +633,14 @@ Default: userid_domain none;
 Context: http, server, location
 
 重複: no
+Duplicate: no
 ```
 
 ### userid_expires
 - ブラウザがクッキーを保持する時間を設定する
 - `off`: ブラウザセッションの終了時にクッキーの有効期限が切れる
+- Sets the length of time the browser will retain cookies.
+- `off`: cookie expires at the end of the browser session
 
 ```
 Syntax: userid_expires time | off;
@@ -634,10 +648,12 @@ Default: userid_expires off;
 Context: http, server, location
 
 重複: no
+Duplicate: no
 ```
 
 ### userid_path
 - クッキーが設定されるパスを定義する
+- Define the path where the cookie will be set
 
 ```
 Syntax: userid_path path;
@@ -645,11 +661,14 @@ Default: userid_path /;
 Context: http, server, location
 
 重複: no
+Duplicate: no
 ```
 
 ### userid_service
 - 識別子が複数サーバ（サービス）から発行される場合、クライアントの識別子が一意であることを保証するために、各サービスに独自の番号を割り当てる必要がある
 - デフォルト値はサーバのIPアドレスの最後の4オクテットから構成される番号
+- If identifiers are issued from multiple servers (services), each service must be assigned a unique number to ensure that the client's identifier is unique
+- The default value is a number consisting of the last 4 octets of the server's IP address
 
 ```
 Syntax: userid_service number;
@@ -657,11 +676,14 @@ Default: userid_service IP address of the server;
 Context: http, server, location
 
 重複: no
+Duplicate: no
 ```
 
 ### worker_connections
 - 同時接続数の最大数を設定する
-- これはクライアントコネクション以外のすべてのコネクションも含んでいる
+- これはクライアントコネクション以外のすべてのコネクション（Listen SocketやCgi Socket）も含んでいる
+- Set the maximum number of simultaneous connections.
+- This includes all connections other than client connections.(Listen Socket and Cgi Socket)
 
 ```
 Syntax: worker_connections number;
@@ -669,12 +691,19 @@ Default: worker_connections 512;
 Context: events
 
 重複: no
+Duplicate: no
 ```
+
+以下は未実装
+The following are not yet implemented
 
 ### session_timeout
 - セッションクッキーやセッションIDの有効期限によって決まる
 - セッションIDを用いたユーザーのセッション管理では、ユーザーがサーバーに対してアクションを行ったタイミングから一定時間経過するとセッションが無効になる
 - 具体的なタイムアウトの設定は、使用しているwebサーバーやアプリケーションフレームワークに依存する
+- It is determined by the expiration date of the session cookie or session ID.
+- Session IDs are used to manage user sessions, which become invalid after a certain amount of time has elapsed from when the user performs an action on the server.
+- Specific timeout settings depend on the web server and application framework used.
 
 ```
 Syntax: session_timeout time;
@@ -683,21 +712,24 @@ Context: http
 ```
 
 - error_pageとreturnの違い
-  - error_page: サーバー何でのエラーへの対処を提供する
+  - error_page: サーバー内のエラーへの対処を提供する
   - return: リクエスト全体の制御を直ちに変更する
+- Difference between error_page and return
+  - error_page: Provides a response to an error in the server
+  - return: immediately changes control of the entire request
 
 ## unit
 - size
   - size >= 0
   - default unit: bytes
-  - 指定可能な単位
+  - Available unit
     - kilobytes: `k` or `K`
     - megabytes: `m` or `M`
 
 - time
   - time >= 0
   - default unit: seconds
-  - 指定可能な単位
+  - Available unit
     - milliseconds: `ms`
     - seconds: `s`
     - hours: `h`
@@ -706,8 +738,10 @@ Context: http
 - code
   - range: 100 ~ 599
 
-## コメントアウト
+## Comment out
 - `#`でコメントアウトする
+- Comment out with `#`.
+
 ```
 events {}
 # this is a comment
