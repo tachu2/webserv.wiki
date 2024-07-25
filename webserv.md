@@ -1,5 +1,5 @@
 # webserv
-webserv is an open source HTTP1.1 server. Commercial support is unavailable.
+webserv is an open source HTTP/1.1 server. Commercial support is unavailable.
 ## Basic HTTP server features
 - Serving static and index files, autoindexing
 - Accelerated support with CGI including python, php and .cgi suffix binary files.
