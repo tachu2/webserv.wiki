@@ -257,7 +257,7 @@ Duplicate: yes
 
 ### error_log
 - エラー出力先とエラーレベルが指定できる
-- エラーレベルは以下の三つがある
+- エラーレベルは以下がある
 - Specifies the error output destination and the error level.
 - Error levels are:
   - debug
